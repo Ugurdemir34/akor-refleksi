@@ -418,6 +418,16 @@ body.eslikac #hud{display:none!important}
 .bulYol b{color:var(--accent);font-weight:800}
 /* tarif satiri sabit 2.1em; yol 2-3 satir oldugu icin alttaki geri bildirimin ustune biniyordu */
 .formula:has(.bulYol){height:auto;margin-bottom:6px}
+/* Cumleyi bitir: uc secenek. Dokununca cumle o akorla biter (kullanici sifirdan: "nereden bileyim") */
+.formula:has(.bitirSec){height:auto;margin-bottom:6px}
+.bitirSec{display:flex;flex-wrap:wrap;gap:calc(10px * var(--k,1));justify-content:center;margin:calc(10px * var(--k,1)) auto 0}
+.bitirBtn{display:grid;gap:2px;justify-items:center;min-width:calc(118px * var(--k,1));padding:calc(9px * var(--k,1)) calc(14px * var(--k,1));
+  border-radius:14px;border:1.5px solid var(--line2);background:var(--surf2);color:var(--ink);cursor:pointer;font:inherit}
+.bitirBtn b{font-size:calc(1.35rem * var(--k,1));font-weight:800;line-height:1.1}
+.bitirBtn span{font-size:calc(.8rem * var(--k,1));color:var(--muted)}
+.bitirBtn:hover{border-color:var(--accent)}
+.bitirBtn.calan{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 30%,transparent)}
+.bitirBtn.dogru{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,var(--surf2))}
 .yardimPanel .ysat{grid-template-columns:minmax(96px,auto) 1fr}
 /* SIRA seridi (Si♭ – Fa – Do – Sol – Re): ev ortada, solu hazirlik, sagi gerilim */
 .siraSerit{display:flex;justify-content:center;align-items:flex-start;gap:4px;margin:calc(10px * var(--k,1)) auto 0;flex-wrap:nowrap}
@@ -2582,7 +2592,7 @@ const DERSLER=[
   {k:'ev2', adim:'p0', bas:'"Do majörde" ne demek',
    sat:['Ev hep Do değil. Hangi akorun ev olduğu şarkıya göre değişir.',
         'Evi Do-Mi-Sol olan şarkıya "Do majörde" denir, evi Sol-Si-Re olana "Sol majörde". Ekranda "Sol majörde" yazınca anlamı: bu şarkıda ev Sol-Si-Re.',
-        'Bu adımda uygulama her seferinde başka tonda bir cümle çalıp yarıda kesecek. Piyanoda akor deneyerek onu bitiren akoru, yani evi bul.'],
+        'Bu adımda uygulama başka başka tonlarda bir cümle çalıp yarıda kesecek ve ekranda üç akor gösterecek. Her birine dokun, dinle: biri cümleyi bitirir. O akor ev; onu piyanoda bas.'],
    demo:'bittiSol'},
   {k:'his2', adim:'p1', bas:'Evden çıkıp eve dönmek',
    sat:['Şarkı hep evde durmaz, sıkıcı olur. Evden çıkar, dolaşır, eve döner. Bunu iki akor yapar.',
@@ -2982,7 +2992,7 @@ const MUFREDAT=[
 
   // ---------- 2. Ev, hazırlık, gerilim (4) ----------
   {k:'p0', bol:'Ev, hazırlık, gerilim', tr:'Şarkının evini kulakla bul',
-   ne:'Uygulama bir cümle çalar ve yarıda keser. Piyanoda akor deneyerek onu bitiren akoru bul: o akor şarkının evi.',
+   ne:'Uygulama bir cümle çalar ve yarıda keser. Ekrandaki üç akora dokunup dinle; cümleyi bitireni piyanoda bas. O akor şarkının evi.',
    cfg:{game:'chord',soru:'bitir',tonlar:[0,7,5,2,10,9],tonBasi:1,pace:'free'}, pass:{n:12,acc:0.70,ms:9000}},
   {k:'p1', tr:'Do majörde üç akor',
    ne:'Bu adımda şarkılar Do majörde, yani ev Do-Mi-Sol. Gerilimi ve hazırlığı ekrandaki yolla kendin bul.',
@@ -4658,6 +4668,7 @@ function renderFormula(reveal){
   const f=el.formula;
   f.innerHTML='';
   // akor ritminde bloklarda zaten nota adlari var; satir sahneyi tasiriyor
+  if(cur && cur.bitir && cur.secenek){ bitirSecCiz(f,reveal); return; }
   if(cur && cur.harm && cfgH.sira){ yolCiz(f); return; }   // ogretim adimlarinda BULMA YOLU gorunur (ezber yok)
   if(!cur || !cur.c || isComp() || !el.formulaOn.checked) return;
   if(!reveal && (cur.harm || (isProg() && cfgH.gizle))) return;   // cevabi ele verir
@@ -4765,7 +4776,7 @@ function yolCiz(kap){
 function harmIpucu(n){
   if(cur.bitir){
     const son=cur.bitir[cur.bitir.length-1].c;
-    if(n<=1) return 'Bu akorda bitmiyor, kulağın "devamı var" diyor. Başka bir akor dene.';
+    if(n<=1) return 'Bu akorda bitmiyor. Ekrandaki üç akora dokunup dinle, "bitti" diyeni bas.';
     if(n===2 && cur.bitir[0].ham==='I') return 'İpucu: şarkı çoğu zaman hangi akorla başladıysa onunla biter.';
     return 'İpucu: son akor '+son.sym+'. Onun adındaki tuştan 5 tuş yukarı say, orada majör çal. Takılırsan Göster.';
   }
@@ -4862,6 +4873,29 @@ function bitirCoz(){
   v.forEach((n,i)=>player.at(60+i*800,()=>player.chord(null,i? 1200:740,undefined,true,n)));
   player.at(60+800+1300,()=>{ previewing=false; });
 }
+function bitirSecCiz(kap,reveal){
+  const d=document.createElement('div'); d.className='bitirSec';
+  cur.secenek.forEach(c=>{
+    const b=document.createElement('button'); b.type='button';
+    b.className='bitirBtn'+(reveal && c.id===cur.c.id? ' dogru':'');
+    const x=document.createElement('b'); x.textContent=c.sym; b.appendChild(x);
+    const y=document.createElement('span'); y.textContent=chordSpell(c).join('-'); b.appendChild(y);
+    b.onclick=()=>bitirDene(c,b);
+    d.appendChild(b);
+  });
+  kap.appendChild(d);
+}
+// Secenegi dinlet: cumlenin son akoru -> bu akor. Tuslari da yakar ki piyanoda nereye basacagini gorsun.
+function bitirDene(c,btn){
+  if(!cur || !cur.bitir || outKind()==='off') return;
+  player.clear(); previewing=true; clearFx('show');
+  document.querySelectorAll('.bitirBtn.calan').forEach(x=>x.classList.remove('calan'));
+  if(btn) btn.classList.add('calan');
+  const v=leadChain([...cur.bitir.map(x=>x.c), c]).slice(-2);
+  player.at(40,()=>player.chord(null,700,undefined,true,v[0]));
+  player.at(800,()=>{ voicing(c,0).forEach(n=>setFx(n,'show',true)); player.chord(null,1300,undefined,true,v[1]); });
+  player.at(2200,()=>{ previewing=false; if(btn) btn.classList.remove('calan'); renderActions(); });
+}
 function nextHarm(){
   const minor=!!cfgH.minor, tonlar=(cfgH.tonlar&&cfgH.tonlar.length)? cfgH.tonlar : [0];
   // Ton her soruda degisirse aile kafada kurulamaz: ayni tonda birkac soru sor.
@@ -4876,6 +4910,8 @@ function nextHarm(){
     sonHarm.soru=kal;
     bitir=BITIR[kal].map(d=>degChord(d,key));
     deg='I'; alts=[degChord('I',key)]; baslik='Cümleyi bitiren akoru bul';
+    var secenek=['I','IV','V'].map(d=>degChord(d,key).c);
+    for(let i=secenek.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [secenek[i],secenek[j]]=[secenek[j],secenek[i]]; }
   }else if(cfgH.soru==='gorev'){
     gorev=torbaCek('gorev', cfgH.gorevler||['ev','haz','ger'], sonHarm.soru);
     alts=GOREV[minor?'m':'M'][gorev].map(d=>degChord(d,key));
@@ -4890,7 +4926,7 @@ function nextHarm(){
   lastId=c.id;
   cur={c, inv:0, tries:0, revealed:false, deg: deg? rolAd(deg) : null, hamDeg:deg,
        harm:cfgH.soru, key, minor, gorev, alts, showNotes:voicing(c,0), needBass:null,
-       onceki:new Set(pressed()), bitir};
+       onceki:new Set(pressed()), bitir, secenek: bitir? secenek : null};
   clearKeys();
   el.stage.classList.remove('good','bad'); el.fb.textContent=''; el.fb.className='feedback';
   el.chord.classList.remove('idle','pop'); void el.chord.offsetWidth; el.chord.classList.add('pop');
@@ -4900,7 +4936,7 @@ function nextHarm(){
   if(cfgH.sira && deg!=='I' && deg!=='i') el.tr.textContent+=' · ev '+chordSpell(degChord(minor?'i':'I',key).c).join('-');
   el.degree.textContent=''; el.inv.textContent='';
   el.degree.style.textTransform= bitir? 'none' : '';   // Em -> EM olmasin
-  if(bitir){ el.tr.textContent='Dinle, sonra piyanoda akor dene';
+  if(bitir){ el.tr.textContent='Akorlara dokun, dinle, bitireni bas';
     el.degree.textContent='Cümle: '+bitir.map(x=>x.c.sym).join(' → ')+' → ?'; }
   renderFormula(false); renderSeqBar();
   el.ring.classList.remove('off');
@@ -5622,7 +5658,7 @@ function renderActions(){
       : (cur && cur.scale)
       ? (cur.seq.length-1)+' notayı sırayla, aşağıdan yukarı çal.'
       : (cur && cur.bitir)
-      ? (previewing? 'Dinle…' : 'Piyanoda akor dene. Hangisinde kulağın "bitti" diyorsa o ev.')
+      ? (previewing? 'Dinle…' : 'Üç akora tek tek dokun ve dinle: cümle o akorla biter. Hangisinde "bitti" diyorsan onu piyanoda bas.')
       : !cur || !cur.c ? ''
       : midiOn()
         ? 'Akoru piyanoda bas — '+noteCountTR(cur.c)+' nota basılı olunca kontrol edilir.'
@@ -6223,8 +6259,9 @@ function yardimIcerik(){
   }
   if(cur.bitir){
     A.push('Her şarkının bir EVİ var: şarkı genelde onunla başlar, ondan uzaklaşır, sonunda ona döner ve orada biter.');
-    A.push('Uygulama bir cümle çaldı ve bitirmeden kesti. Piyanoda akor dene. Bastığın akorda kulağın "tamam, bitti" diyorsa o ev.');
-    A.push('Takılırsan önce cümlenin ilk akorunu dene. Olmazsa son akorun adındaki tuştan 5 tuş yukarı say, orada majör çal.');
+    A.push('Uygulama bir cümle çaldı ve bitirmeden kesti. Ekranda üç akor var; biri cümleyi bitirir.');
+    A.push('Her birine dokun: uygulama cümlenin son akorunu ve ardından o akoru çalar, tuşları da yakar. Hangisinde "tamam, bitti" diyorsan o ev.');
+    A.push('Sonra o akoru piyanoda bas. Yanan tuşlar nereye basacağını gösterir.');
     A.push('Ev hep Do değil. Evi Sol-Si-Re olan şarkıya "Sol majörde" denir. Bu adımda her cümle başka bir tonda.');
     o.canliBas='Bu cümle';
     o.canli.push({sol:'Çalınan', sag:cur.bitir.map(x=>x.c.sym).join(' → ')+' → ?', simdi:true});
