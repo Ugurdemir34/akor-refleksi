@@ -105,7 +105,36 @@ function adTr(m){ const k=yaz(m,tonHaritasi()); const [hh,o]=k.split('/'); retur
 
 // ---------- uzunlugu yazilabilir parcalara bol ----------
 function parcala(u){ const r=[]; for(const [b,d,n] of PARCA){ while(u>=b){ r.push({u:b,d,n}); u-=b; } } return r; }
-const dolguOlcu=u=>parcala(u).map(pr=>({ev:-1, u:pr.u, d:pr.d, n:pr.n, dolgu:true}));
+// Olcunun vurus yapisi. Bilesik olcude (6/8) vurus noktali dortluktur (12).
+function vurus(){
+  const [p,q]=D.olcu.split('/').map(Number), bilesik= q===8 && p%3===0;
+  return {L:p*(32/q), b: bilesik? 12 : 32/q, bilesik};
+}
+// Olcu icinde 'yer' konumundan baslayan 'u' uzunlugunu OLCUYE GORE yazilabilir parcalara boler.
+//  - Sus vurus sinirlarinda bolunur: 4/4'te bir dortlukten sonra kalan uc vurus "dortluk sus +
+//    yarim sus" olur, noktali yarim sus olmaz. Yarim sus yalnizca 1. ya da 3. vurustan baslar.
+//  - Bos olcu tek sus olarak yazilir.
+//  - Nota basit olcude senkop olabilir (8 q 8 serbest); bilesik olcude (6/8) vurus sinirini
+//    asan nota sinirda bolunup baglanir, vurusu gostermek icin.
+function yerlestir(yer,u,sus){
+  const V=vurus(), r=[];
+  if(sus && yer===0 && u===V.L) return parcala(u);
+  while(u>0){
+    const ic=yer%V.b; let al;
+    if(sus){
+      if(ic!==0) al=Math.min(u, V.b-ic);
+      else if(V.L===32 && (yer===0||yer===16) && u>=16) al=16;
+      else al=Math.min(u, V.b);
+    } else if(V.bilesik){
+      if(ic!==0) al=Math.min(u, V.b-ic);
+      else al= u>V.b && u%V.b!==0 ? Math.floor(u/V.b)*V.b : u;
+    } else al=u;
+    parcala(al).forEach(x=>r.push(x)); yer+=al; u-=al;
+  }
+  return r;
+}
+const dolguParca=(yer,u)=>yerlestir(yer,u,true).map(pr=>({ev:-1, u:pr.u, d:pr.d, n:pr.n, dolgu:true}));
+const dolguOlcu=u=>dolguParca(0,u);
 
 // Bir elin olaylarini olculere dagit. Sigmayan kisim bolunur, parcalar bagla baglanir.
 function olculeriKur(el){
@@ -115,7 +144,7 @@ function olculeriKur(el){
     let kalan=e.u;
     while(kalan>0){
       const yer=L-(poz%L), al=Math.min(kalan,yer);
-      parcala(al).forEach((pr,j,arr)=>{
+      yerlestir(poz%L, al, !e.p.length).forEach((pr,j,arr)=>{
         const son=(kalan-al===0) && j===arr.length-1;
         olc[olc.length-1].push({ev:i, u:pr.u, d:pr.d, n:pr.n, bagla:!son && e.p.length>0});
       });
@@ -125,7 +154,7 @@ function olculeriKur(el){
   });
   // son olcunun bos kismi silik suslerle doldurulur (olcunun ne kadar yer kaldigini gosterir)
   const sonO=olc[olc.length-1], dolu=poz%L;
-  if(dolu>0 || liste.length===0) dolguOlcu(L-dolu).forEach(x=>sonO.push(x));
+  if(dolu>0 || liste.length===0) dolguParca(dolu, L-dolu).forEach(x=>sonO.push(x));
   else if(olc.length>1 && sonO.length===0) olc.pop();
   return olc;
 }
@@ -588,6 +617,6 @@ window.Studyo={ ac, kapat, acik:()=>acik, midi,
   _durum:()=>{ const O=ikiEl(); return {D:JSON.parse(JSON.stringify(D)), sec:sec&&{...sec}, aktifEl, sure, nokta,
     sag:O.sag, sol:O.sol, isabet:isabet.slice(), satir:cizimKutu&&cizimKutu.satirlar}; },
   _yukle:(d)=>{ D=Object.assign(bos(),d); sec=null; grup=null; gecmis=[]; ciz(); },
-  _sec:secimDegis, _el:elSec, _sure:sureUygula, _nokta:noktaDegis, _sus:susEkle, _sil:sil, _geri:geriAl, _yaz:yaz, _ton:tonHaritasi
+  _yerlestir:yerlestir, _sec:secimDegis, _el:elSec, _sure:sureUygula, _nokta:noktaDegis, _sus:susEkle, _sil:sil, _geri:geriAl, _yaz:yaz, _ton:tonHaritasi
 };
 })();
