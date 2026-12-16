@@ -6231,7 +6231,7 @@ function tick(){
 function reveal(){
   if(phase!=='asking') return;
   cur.revealed=true;
-  finish(false,null,'Doğrusu bu — tuşlara bak');
+  finish(false,null,'Cevap tuşlarda yanıyor');
 }
 function skipQ(){
   if(phase!=='asking') return;
@@ -6267,9 +6267,11 @@ function finish(ok,ms,msg,err,sidOver){
     el.sDev.textContent=Math.round(ort)+' ms';
     el.devStat.classList.toggle('hot',ort<=60);
   }
+  // Goster/Atla bir ceza degil: kirmizi, carpi ve hata sesi yok
+  const notr= !ok && cur.revealed;
   el.stage.classList.remove('good','bad'); void el.stage.offsetWidth;
-  el.stage.classList.add(ok?'good':'bad');
-  el.fb.className='feedback '+(ok?'good':'bad');
+  if(!notr) el.stage.classList.add(ok?'good':'bad');
+  el.fb.className='feedback'+(ok?' good': notr? '' : ' bad');
   el.fb.textContent= msg || (ok
     ? (timed()
         ? 'Doğru · '+(ms/1000).toFixed(1).replace('.',',')+' sn'
@@ -6285,7 +6287,7 @@ function finish(ok,ms,msg,err,sidOver){
     b.n++; if(ok) b.ok++;
     seansIs();                                   // bir soru = bir is birimi
   }
-  popPlus(ok? '+1' : '✕', !ok); beep(ok);
+  if(!notr){ popPlus(ok? '+1' : '✕', !ok); beep(ok); }
   if(!ok && cur.ear && el.sndAnswer.checked && outKind()!=='off')
     setTimeout(()=>{ player.clear(); previewing=true;
       const t=playEarNotes(cur,80); player.at(t+150,()=>{previewing=false;}); },280);
