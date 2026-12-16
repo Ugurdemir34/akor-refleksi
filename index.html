@@ -2639,128 +2639,156 @@ const DERSLER=[
         'Önce tonun akorunu bul (atlayarak), sonra el kuralını uygula.'],
    demo:'baskaTon'},
 
-  // ---- Ev, hazırlık, gerilim ----
-  {k:'ev1', adim:'p0', bas:'Her şarkının bir evi var',
-   sat:['Şarkıdaki akorlar rastgele değil, hepsi tek bir akorun etrafında döner: şarkı genelde onunla başlar, ondan uzaklaşır, sonunda ona döner ve orada biter.',
-        'Bu akora EV diyoruz, çünkü şarkı nereye giderse gitsin oraya döner. Evde durunca kulağın "tamam, bitti" der; başka akorda durursa "devamı nerede?" der.',
-        'Dinle: aynı cümle iki kez. Önce Do → Fa → Sol diye yarıda kalır, sonra Do ile biter. Farkı sen duyacaksın.'],
-   demo:'bitti'},
-  {k:'ev2', adim:'p0', bas:'"Do majörde" ne demek',
-   sat:['Ev hep Do değil. Hangi akorun ev olduğu şarkıya göre değişir.',
-        'Evi Do-Mi-Sol olan şarkıya "Do majörde" denir, evi Sol-Si-Re olana "Sol majörde". Ekranda "Sol majörde" yazınca anlamı: bu şarkıda ev Sol-Si-Re.',
-        'Bu adımda uygulama başka başka tonlarda bir cümle çalıp yarıda kesecek ve ekranda üç akor gösterecek. Her birine dokun, dinle: biri cümleyi bitirir. O akor ev; onu piyanoda bas.'],
-   demo:'bittiSol'},
-  {k:'his2', adim:'p1', bas:'Evden çıkıp eve dönmek',
-   sat:['Şarkı hep evde durmaz, sıkıcı olur. Evden çıkar, dolaşır, eve döner. Bunu iki akor yapar.',
-        'HAZIRLIK evden çıkıştır: "yola çıktık" hissi. GERİLİM eve dönmeden hemen önceki akordur: "bitmedi, eve dön" diye çeker. Önceki adımda cümleler hep gerilimde kesiliyordu; o yüzden eve dönmek istiyordun.',
-        'Bu adımda şarkılar Do majörde, yani ev Do-Mi-Sol. Dinle: ev → hazırlık → gerilim → ev = Do → Fa → Sol → Do.'],
-   demo:'kadans'},
-  {k:'bul1', adim:'p1', bas:'Gerilimi ve hazırlığı nasıl bulursun',
-   sat:['GERİLİM: ev akorunu bas. En üstteki ses gerilim akorunun adıdır. Do-Mi-Sol → Sol majör.',
-        'HAZIRLIK: evin adındaki tuştan 5 tuş yukarı say, siyahlar dahil: Do → Do#, Re, Re#, Mi, Fa → Fa majör.',
-        'Üçü de majör çalınır. Kontrol: hazırlığı basınca en üst sesi evin adıdır (Fa-La-Do).'],
-   demo:'bul'},
-  {k:'bul2', adim:'p2', bas:'Aynı yol Sol majörde',
-   sat:['Ev Sol-Si-Re. En üst ses Re → gerilim Re majör.',
-        'Sol’den 5 tuş yukarı: Sol#, La, La#, Si, Do → hazırlık Do majör.',
-        'Fa majörde: Fa-La-Do, üst ses Do → gerilim Do. Fa’dan 5 tuş: Fa#, Sol, Sol#, La, La# → hazırlık; bu tuşun öbür adı Si♭.'],
-   demo:'bulSol'},
+  // ---- 2. Ev, hazırlık, gerilim ----
+  {k:'gorev1', adim:'y1', bas:'Her akorun bir görevi var',
+   sat:['Bir cümle evden çıkar ve eve döner. Do majörde ev C’dir: cümle C’de bitince "tamam" dersin.',
+        'Hazırlık (F) evden uzaklaştırır. Gerilim (G) eve çeker: içindeki Si, Do’ya bir tuş uzakta, oraya gitmek ister.',
+        'Kitabın yol haritası: ev → hazırlık → gerilim → ev. Dinle: C → F → G → C.'],
+   demo:'yolDo'},
+  {k:'akraba3', adim:'y1', bas:'Akrabalar aynı görevi görür',
+   sat:['Am, C ile iki ses paylaşır (Do, Mi): o da ev gibi duyulur.',
+        'Dm, F ile iki ses paylaşır (Fa, La): o da hazırlıktır.',
+        'Yol aynı kalır, renk değişir: C → Am → Dm → G → C. Dinle.'],
+   demo:'yolAkraba'},
+  {k:'yol2', adim:'y2', bas:'Hangi akor nereye gider',
+   sat:['Evden her yere gidilir. Hazırlıktan gerilime gidilir (F → Dm de olur). Gerilimden eve dönülür (G → C ya da G → Am).',
+        'Neden: gerilim eve çekiyor; hazırlıktan eve geri dönmek bu çekimi boşa harcar.',
+        'Burada tek doğru yok: kurala uyan her akor kabul. Dinle: F → G, F → Dm, G → C, G → Am.'],
+   demo:'secDo'},
+  {k:'yol3', adim:'y3', bas:'Her tonda aynı yol',
+   sat:['Sol majörde ev G, hazırlık C ve Am, gerilim D.',
+        'Fa majörde ev F, hazırlık B♭ ve Gm, gerilim C.',
+        'Akorları 0. bölümdeki gibi atlayarak kurarsın; görevler hep aynı yerde. Dinle.'],
+   demo:'yolSol'},
 
-  // ---- Akraba minörler ----
-  {k:'akraba1', adim:'q1', bas:'Her majörün minör bir akrabası var',
-   sat:['Bul: majör akorun adındaki tuştan 3 tuş aşağı in (siyahlar dahil), orada minör çal. Do → Si → Si♭ → La: Lam.',
-        'Do majörde: evin akrabası Lam · hazırlığın akrabası Rem · gerilimin akrabası Mim.',
-        'Akraba, kardeşinin seslerinin ikisini paylaşır; aynı ailedendir ama biraz hüzünlü duyulur.'],
-   demo:'akraba'},
-  {k:'akraba2', adim:'q4', bas:'Akraba aynı işi görür',
-   sat:['Evin akrabası da ev gibi rahat duyulur. Hazırlığın akrabası da hazırlık işi görür.',
-        'Bu adımda "Ev akoru" sorulunca ev de evin akrabası da doğru sayılır.',
-        'Gerilimde ise gerilim akorunun kendisi ya da yedili hâli geçer.'],
+  // ---- 3. Ezgiye akor ----
+  {k:'ezgiAk1', adim:'m1', bas:'Ezgiye akor bulmak',
+   sat:['Ezginin her sesi, altındaki akorun içinde olmalı. Değilse ses akorla çatışır.',
+        'Mi’yi içeren akorlar: C (Do-Mi-Sol), Am (La-Do-Mi). Hangisini seçeceğini yol haritası söyler.',
+        'Ezgi en üstte çalınır, akorun öbür iki sesi hemen altında. Dinle.'],
+   demo:'ezgiDo'},
+  {k:'ezgiAk2', adim:'m1', bas:'Cümlenin son iki sesi',
+   sat:['Kitabın kuralı: sondan bir önceki akor gerilim, son akor ev.',
+        'Ezgi Re ya da Si’de duruyorsa altına G gelir (ikisi de G’nin içinde). Do’da bitiyorsa C.',
+        'Böylece ezgi ne olursa olsun cümle "bitti" diye duyulur.'],
+   demo:null},
+  {k:'ezgiAk3', adim:'m2', bas:'Başka tonda ezgi',
+   sat:['Yöntem aynı: sesi içeren akorları bul, yol haritasıyla birini seç.',
+        'Sol majörde son iki akor D → G, Fa majörde C → F.',
+        'Takılırsan önce tonun akorlarını kafanda kur.'],
+   demo:null},
+  {k:'ezgiAk4', adim:'m3', bas:'Sol el eklenince',
+   sat:['Sol el akorun kökünü basar: akorun adını o söyler.',
+        'Sağ el değişmez: ezgi üstte, iki ses altında.',
+        'Dinle.'],
+   demo:'ezgiIki'},
+
+  // ---- 4. Basta orta ses ----
+  {k:'cevrim1', adim:'c1', bas:'Basta akorun orta sesi',
+   sat:['C akorunu çal ama sol el Do yerine Mi bassın. Akor yine C, yalnızca daha hafif duyulur.',
+        'Yazılışı C/E: "C akoru, basta Mi". Kitap buna birinci çevrim der.',
+        'Neden işe yarar: bas akordan akora adım adım yürüyebilir. Dinle: C sonra C/E.'],
+   demo:'cevrim'},
+  {k:'bas1', adim:'c2', bas:'Bas adım adım yürür',
+   sat:['C → G/B → C: bas Do → Si → Do, bir tuş iner, geri çıkar. G/B = G akoru, basta Si.',
+        'Kök pozisyonda bas Do → Sol → Do zıplardı. Basta orta ses, basa ezgi gibi bir çizgi verir.',
+        'Sağ el kurala devam eder: ortak ses yerinde, diğerleri en yakına. Dinle.'],
+   demo:'basYuru'},
+  {k:'cevrim3', adim:'c3', bas:'Başka tonda',
+   sat:['Sol majörde D/F#: D akoru, basta Fa#. Bas Sol → Fa# → Sol.',
+        'Fa majörde C/E: bas Fa → Mi → Fa.',
+        'Orta sesi bulmak: kökten 4 tuş (majör) ya da 3 tuş (minör) yukarı. Dinle.'],
+   demo:'cevrimSol'},
+
+  // ---- 5. Aynı kalıp, her tonda ----
+  {k:'sekans1', adim:'s1', bas:'Aynı hareket, bir ses aşağıda',
+   sat:['Bir hareketi kurup bir ses aşağıdan tekrarlamaya kitap sekans der.',
+        'C → F: kök 5 tuş yukarı. Sonra B° → Em: aynı hareket, bir ses aşağıdan.',
+        'Eller de aynı hareketi tekrar eder: bir kez öğrenince devamı kendiliğinden gelir. Dinle.'],
+   demo:'sekans'},
+  {k:'sekans2', adim:'s2', bas:'Zincir eve iner',
+   sat:['Sekiz akor: C F B° Em Am Dm G C. Her ikili bir öncekinin bir ses aşağısı.',
+        'Sondaki Dm → G → C tanıdık: hazırlık, gerilim, ev.',
+        'Her halkada bir ortak ses kalır; el hiç zıplamaz. Dinle.'],
+   demo:'sekansTam'},
+  {k:'sekans3', adim:'s3', bas:'Her tonda aynı zincir',
+   sat:['Beşli zinciri: her akorun kökü bir öncekinin 5 tuş yukarısı. Do majörde Am → Dm → G → C.',
+        'Re majörde Bm → Em → A → D. Ton değişir, hareket değişmez.',
+        'Zinciri bir tonda öğrenmek, hepsinde öğrenmek demek. Dinle.'],
+   demo:'sekansRe'},
+  {k:'sekans4', adim:'s4', bas:'Uzun zincir başka tonda',
+   sat:['Ev akorundan başla, kökü 5 tuş yukarı al, sonra ikiliyi bir ses aşağıdan tekrar et.',
+        'Ortada çıkan eksik akor (B° gibi) tonun yedinci sesinin üstündeki akordur.',
+        'Sonda her zaman hazırlık → gerilim → ev.'],
    demo:null},
 
-  // ---- Geçiş ----
-  {k:'gizle1', adim:'f3', bas:'Artık akorun adı yazmıyor',
-   sat:['Ekranda yalnızca görev ve ton var: “Hazırlık · Sol majörde”.',
-        'Yolu uygula: gerilim evin en üst sesi, hazırlık evden 5 tuş yukarı, akraba 3 tuş aşağı.',
-        'Müzisyen de böyle düşünür: “şimdi hazırlığa gidiyorum”. Ton değişse bile cümle aynı kalır.'],
+  // ---- 6. Gerilimin süsü ----
+  {k:'k64a', adim:'k1', bas:'Ev akoru, basta Sol',
+   sat:['Cümle sonunda G’den hemen önce C akoru çal ama basta Sol olsun: C/G.',
+        'Bas Sol’de kalır. Üstte Do → Si, Mi → Re iner ve G olur, sonra C’ye çözülür.',
+        'Neden: gerilim bir an gecikir, son daha güçlü duyulur. Klasik eserlerin kapanışı budur. Dinle.'],
+   demo:'k64'},
+  {k:'k64b', adim:'k2', bas:'Başka tonda',
+   sat:['Sol majörde G/D → D → G: bas Re’de kalır.',
+        'Fa majörde F/C → C → F: bas Do’da kalır.',
+        'Kural: ev akorunu çal, basa gerilim akorunun kökünü koy. Dinle.'],
+   demo:'k64Sol'},
+  {k:'k64c', adim:'k3', bas:'Altı tonda',
+   sat:['Re majörde D/A → A → D, Si♭ majörde B♭/F → F → B♭, La majörde A/E → E → A.',
+        'Bas hep gerilimin kökünde bekler.',
+        'Üstteki iki ses birer adım iner.'],
    demo:null},
 
-  // ---- Sağ elde ezgi ----
-  {k:'gam1', adim:'e0', bas:'Tonun yedi sesi',
-   sat:['Ev, hazırlık ve gerilim akorlarının bütün seslerini topla.',
-        'Do majörde: Do-Mi-Sol + Fa-La-Do + Sol-Si-Re = Do Re Mi Fa Sol La Si.',
-        'Sol majörde aynı yoldan: Sol La Si Do Re Mi Fa#. Bunlar o tonun sesleridir; ezgi bu seslerle kurulur.'],
-   demo:'gam'},
-  {k:'arpej1', adim:'e1', bas:'Arpej nedir',
-   sat:['Akorun üç sesini aynı anda basıyordun: Do · Mi · Sol',
-        'Arpejde aynı sesleri tek tek çalarsın: önce Do, sonra Mi, sonra Sol.',
-        'Akor bir blok olmaktan çıkar, ezgiye dönüşür. Doğaçlama buradan başlar.'],
-   demo:'arpej'},
-  {k:'ezgi1', adim:'e3', bas:'Sağ el: akor sesleriyle ezgi',
-   sat:['Arkada dizi döner; akoru uygulama çalar.',
-        'Sağ elle yalnızca o anki akorun seslerini çal — yanan tuşlar onlar.',
-        'Akor değişince en yakın yeni sese geç. Akor sesine basan ezgi hiç yanlış duyulmaz.'],
-   demo:'akorses'},
-  {k:'cal2', adim:'e3', bas:'Burada tek doğru cevap yok',
-   sat:['İstediğin ezgiyi çalarsın. Sayılan tek şey seslerin akora uyması.',
-        'Az sesle başla. Üç sesle bile cümle kurulur.',
-        'Arada sus. Boşluk da müziğin parçası — yeni başlayan hiç susmaz.'],
-   demo:null},
-
-  // ---- İki el ----
-  {k:'ikiel1', adim:'f1', bas:'İki el: sol el bas, sağ el akor',
-   sat:['Sol el akorun adındaki notayı tek nota olarak pes bölgede basar: Fa akorunda Fa.',
-        'Sağ el akoru en yakın çevrimle çalar, elini oynatmadan.',
-        'Bir şarkıya piyanoyla eşlik etmenin temel hâli budur.'],
-   demo:'ikiel'},
-
-  // ---- Kulak ----
-  {k:'tonik1', adim:'g1', bas:'Ev sesi',
-   sat:['Her tonun bir ev sesi vardır. Do majörde ev sesi Do’dur.',
-        'Diğer bütün sesleri ona göre duyarsın: evden ne kadar uzakta?',
-        'Kulak eğitimi sesin adını bilmek değil, eve göre yerini duymaktır.'],
-   demo:'tonik'},
-  {k:'kulak1', adim:'g1', bas:'Nasıl cevap vereceksin',
-   sat:['Önce ton kurulur, sonra pes bir ses duyarsın: ev sesi.',
-        'Ardından bir ses çalınır. Onu piyanoda bul ve çal.',
-        'Bilemezsen “Tonu duy”a bas, evden başlayıp tonun seslerinde yukarı doğru dene.'],
-   demo:'kulakornek'},
-
-  // ---- Yedili gerilim ve beşli zinciri ----
-  {k:'v7_1', adim:'h1', bas:'Gerilim + yedili',
-   sat:['Gerilim akoruna bir ses eklenir. Sol (Sol·Si·Re) → Sol7 (Sol·Si·Re·Fa).',
-        'Eklenen ses gerilimi artırır; akor eve daha çok çeker.',
-        'Klasik müzikte yedili akorun asıl işi budur: yedili gerilim → ev.'],
+  // ---- 7. Yedili gerilim ----
+  {k:'v7a', adim:'v1', bas:'Gerilime bir ses: yedili',
+   sat:['G7 = Sol-Si-Re + Fa. Fa eklenince gerilim artar, eve dönme isteği güçlenir.',
+        'Çözülme: Si bir tuş yukarı Do’ya, Fa bir tuş aşağı Mi’ye gider.',
+        'Sol el Sol, sağ el Si-Re-Fa basar. Dinle: C → G7 → C.'],
    demo:'v7'},
-  {k:'v7_2', adim:'h2', bas:'Yedili gerilim nasıl eve döner',
-   sat:['Sol7 = Sol·Si·Re·Fa. Eve (Do) dönerken iki sesi küçük bir adım atar.',
-        'Fa bir tuş iner, Mi olur. Si bir tuş çıkar, Do olur.',
-        'Bu iki küçük adım ev akorunu kurar. Gerilimin eve çekişi buradan gelir.'],
-   demo:'v7'},
-  {k:'kok1', adim:'h3', bas:'Beşli zinciri',
-   sat:['Do’nun gerilimi Sol (Do-Mi-Sol’ün üst sesi). Aynı yolla Sol’ün gerilimi Re, Re’ninki La.',
-        'Bunu geriye doğru çal: La → Re → Sol → Do. Akorlar: Lam → Rem → Sol → Do.',
-        'Her akor bir sonrakine gerilim gibi çeker; kulak eve adım adım yaklaştığını duyar.'],
-   demo:'zincir'},
-  {k:'aldat1', adim:'h4', bas:'Aldatıcı son',
-   sat:['Gerilimden sonra kulak evi bekler.',
-        'Ev yerine evin akrabası gelirse buna aldatıcı son denir. İki ortak sesi olduğu için kopmaz ama şaşırtır.',
-        'Parçayı bitirmeden uzatmanın klasik yolu.'],
-   demo:'aldat'},
+  {k:'v7b', adim:'v2', bas:'Yedili ses nereden gelir',
+   sat:['Yedili ses, hazırlık akorunun kök sesidir: Do majörde Fa.',
+        'F → G7 geçişinde Fa ortak ses olur ve yerinde kalır; sonra Mi’ye iner.',
+        'Sol majörde D7 = Re-Fa#-La + Do, Fa majörde C7 = Do-Mi-Sol + Si♭. Dinle.'],
+   demo:'v7tur'},
+  {k:'v7c', adim:'v3', bas:'Her tonda yedili',
+   sat:['Gerilim akorunu bul, üstüne hazırlığın kök sesini ekle.',
+        'Çözülme her tonda aynı: orta ses bir tuş yukarı, yedili ses bir tuş aşağı.',
+        'Sol el gerilimin kökünde.'],
+   demo:null},
 
-  // ---- Minör ----
-  {k:'minor1', adim:'i1', bas:'Minör ton',
-   sat:['La minör, Do majörün akrabasıdır: aynı sesler, ama ev La.',
-        'Yol aynı: gerilim evin en üst sesi (La-Do-Mi → Mi), hazırlık 5 tuş yukarı (La → Re), minör çalınır.',
-        'Tek fark: gerilim MAJÖR çalınır (Mi·Sol#·Si). Sol# eve bir tuş uzaklıkta durur ve güçlü çeker.'],
-   demo:'minor'},
+  // ---- 8. Cümle sonları ----
+  {k:'son1', adim:'n1', bas:'Cümle nasıl biter',
+   sat:['Tam son: gerilim → ev. Nokta gibi, cümle biter.',
+        'Yarım son: gerilimde durur. Virgül gibi, devamı gelecek.',
+        'İkisini dinle, farkı kulağınla duy.'],
+   demo:'sonlar1'},
+  {k:'son2', adim:'n2', bas:'İki son daha',
+   sat:['Aldatıcı son: gerilim eve değil evin akrabasına gider (G → Am). Kulak C beklerken Am gelir, cümle sürer.',
+        'Âmin sonu: hazırlıktan eve (F → C). Gerilimsiz, yumuşak kapanış; ilahilerin sonundaki "âmin".',
+        'Dinle.'],
+   demo:'sonlar2'},
+  {k:'son3', adim:'n3', bas:'Sonu sen getir',
+   sat:['Ekranda son türü ve ilk akorlar yazar, son akor "?" olur.',
+        'Tam son ve âmin sonu → ev. Yarım son → gerilim. Aldatıcı son → evin akrabası.',
+        'Önce düşün, sonra çal.'],
+   demo:null},
 
-  // ---- Doğaçlama ----
-  {k:'ezgi2', adim:'k1', bas:'Ara sesler',
-   sat:['Şimdiye kadar yalnızca akor seslerini çaldın.',
-        'Artık tonun yedi sesi serbest. Akor sesleri arasına komşu tuşla geç: Do–Re–Mi gibi.',
-        'Ara sesler yürürken kullanılır; vurgulu yerde yine akor sesine bas.'],
-   demo:'guvenli'},
+  // ---- 9. Ezgiyi süslemek ----
+  {k:'sus1', adim:'z1', bas:'Geçiş sesi',
+   sat:['Ezgi akorda olmayan bir ses de çalabilir; yeter ki adım adım gelip gitsin.',
+        'C çalarken Mi → Fa → Sol: Fa akorda yok ama Mi’den Sol’e giderken aradan geçiyor. Buna geçiş sesi denir.',
+        'Sol el akoru tutar, sağ el ezgiyi çalar. Dinle.'],
+   demo:'gecisSes'},
+  {k:'sus2', adim:'z2', bas:'Komşu ses',
+   sat:['Mi → Fa → Mi: akor sesinden bir adım çıkıp geri dönmek. Buna komşu ses denir.',
+        'Akorda olmayan ses kısa bir süs gibi duyulur, çünkü hemen geri döner.',
+        'Dinle.'],
+   demo:'komsuSes'},
+  {k:'sus3', adim:'z3', bas:'İkisi bir arada',
+   sat:['Geçiş sesi bir yere gider, komşu ses geri döner.',
+        'İkisinde de akorda olmayan ses adım adım gelir ve adım adım gider; zıplarsa çatışma gibi duyulur.',
+        'Önce sol elin akorunu bul, sonra ezgiyi.'],
+   demo:null},
 ];
 const dersGorulduMu=k=>(store.gorulen||[]).indexOf(k)>=0;
 // Dersler artik BLOGA degil MUFREDAT ADIMINA baglidir: ilgili adim gelmeden gosterilmez.
@@ -3012,6 +3040,15 @@ const EG_HEDEF={
 
 // Ton listeleri: beşliler çemberinde evden dışarı doğru
 const T1=[0], T3=[0,7,5], T6=[0,7,5,2,10,9], MT3=[9,4,2];
+// Yeni mufredatin akor dizileri ('I/1' = basta orta ses, 'I/2' = basta ust ses)
+const YOL_Z=[['I','IV','V','I'],['I','ii','V','I'],['I','vi','IV','V','I'],['I','vi','ii','V','I']];
+const BAS_Z=[['I','V/1','I'],['I','V/1','vi'],['IV','I/1','ii','V','I'],['I','ii','I/1','IV','V','I'],['I/1','IV','V','I']];
+const SEK_PARCA=[['I','IV','vii°','iii'],['iii','vi','ii','V'],['vi','ii','V','I']];
+const SEK_TAM=[['I','IV','vii°','iii','vi','ii','V','I']];
+const SEK_BES=[['vi','ii','V','I'],['I','vi','ii','V','I'],['iii','vi','ii','V','I']];
+const K64_Z=[['I','IV','I/2','V','I'],['I','ii/1','I/2','V','I'],['IV','I/2','V','I'],['I','vi','IV','I/2','V','I']];
+const V7_Z1=[['I','V7','I'],['I','IV','V7','I'],['I','ii','V7','I']];
+const V7_Z2=[['I','IV','V7','I'],['I','ii','V7','I'],['I','vi','ii','V7','I'],['I','IV','I/2','V7','I']];
 // Bir tonun ailesinden akor kimlikleri (arpej adimlari icin)
 const aileIds=(keys,degs)=>keys.flatMap(k=>degs.map(d=>QUAL[DEG[d].q].idp+((k+DEG[d].iv)%12)));
 const AILE6=['I','ii','iii','IV','V','vi'];
@@ -3076,149 +3113,133 @@ const MUFREDAT=[
    kaz:'El kurallarını başka tonlarda da uygulayabiliyorsun.',
    cfg:{game:'chord',soru:'ders',ders:'gecis',par:['iki','bir','yok','zincir'],tonlar:[7,5],ikiEl:true,pace:'free'}, pass:{birlikte:2,n:10}},
 
-  // ---------- 2. Ev, hazırlık, gerilim (4) ----------
-  {k:'p0', bol:'Ev, hazırlık, gerilim', tr:'Şarkının evini kulakla bul',
-   ne:'Uygulama bir cümle çalar ve yarıda keser. Ekrandaki üç akora dokunup dinle; cümleyi bitireni piyanoda bas. O akor şarkının evi.',
-   cfg:{game:'chord',soru:'bitir',tonlar:[0,7,5,2,10,9],tonBasi:1,pace:'free'}, pass:{n:12,acc:0.70,ms:9000}},
-  {k:'p1', tr:'Do majörde üç akor',
-   ne:'Bu adımda şarkılar Do majörde, yani ev Do-Mi-Sol. Gerilimi ve hazırlığı ekrandaki yolla kendin bul.',
-   cfg:{game:'chord',soru:'derece',tonlar:T1,dereceler:UC,sira:true,pace:'free'}, pass:{n:18,acc:0.90,ms:4000}},
-  {k:'p2', tr:'Sol majör ve Fa majörde',
-   ne:'Aynı yol, başka ton. Ev akorunu kur, üst sesinden gerilimi bul, 5 tuş sayıp hazırlığı bul.',
-   cfg:{game:'chord',soru:'derece',tonlar:[7,5],dereceler:UC,sira:true,pace:'free'}, pass:{n:24,acc:0.85,ms:4500}},
-  {k:'p3', tr:'Re, Si♭ ve La majörde',
-   ne:'Yol artık ekranda yazmıyor, kendin uygula. Takılırsan sağ üstteki ? işaretine bak.',
-   cfg:{game:'chord',soru:'derece',tonlar:[2,10,9],dereceler:UC,pace:'free'}, pass:{n:24,acc:0.85,ms:4500}},
-  {k:'p4', tr:'Altı ton karışık',
-   ne:'Ton birkaç soruda bir değişir. Bölümün sınavı.',
-   cfg:{game:'chord',soru:'derece',tonlar:T6,dereceler:UC,pace:'free'}, pass:{n:30,acc:0.85,ms:4000}},
+  // ---------- 2. Ev, hazırlık, gerilim (kitap 3. bolum: armonik ilerleyis) ----------
+  {k:'y1', bol:'Ev, hazırlık, gerilim', tr:'Akorların üç görevi',
+   ne:'Her akorun bir görevi var: ev, hazırlık ya da gerilim. Cümle evden çıkar, hazırlanır, gerilir, eve döner.',
+   kaz:'Bir cümlede hangi akorun ev, hangisinin hazırlık, hangisinin gerilim olduğunu biliyorsun.',
+   cfg:{game:'chord',soru:'ders',ders:'yol',mod:'gorev',zincirler:YOL_Z,tonlar:[0],ikiEl:true,pace:'free'}, pass:{birlikte:3,n:6}},
+  {k:'y2', tr:'Sıradaki akoru sen seç',
+   ne:'Bir akor çalınır, sonrasını sen seçersin. Yol kuralına uyan her akor doğru.',
+   kaz:'Bir akordan sonra hangi akorların gelebileceğini kendin seçebiliyorsun.',
+   cfg:{game:'chord',soru:'ders',ders:'sec',tonlar:[0],ikiEl:true,pace:'free'}, pass:{birlikte:3,n:8}},
+  {k:'y3', tr:'Sol ve Fa majörde',
+   ne:'Aynı yol haritası başka tonda. Görevler hep aynı yerde.',
+   kaz:'Yol haritasını Sol ve Fa majörde de kullanabiliyorsun.',
+   cfg:{game:'chord',soru:'ders',ders:['yol','sec'],mod:'gorev',zincirler:YOL_Z,tonlar:[7,5],ikiEl:true,pace:'free'}, pass:{birlikte:2,n:8}},
 
-  // ---------- 3. Akraba minörler (4) ----------
-  {k:'q1', bol:'Akraba minörler', tr:'Do majörün akrabaları',
-   ne:'Her majörün bir minör akrabası var: Do–Lam, Fa–Rem, Sol–Mim. Artık altı akor.',
-   cfg:{game:'chord',soru:'derece',tonlar:T1,dereceler:AILE6,sira:true,pace:'free'}, pass:{n:24,acc:0.90,ms:4000}},
-  {k:'q2', tr:'Sol majör ve Fa majörde altı akor',
-   ne:'Önce üç majörü bul (ev, üst ses, 5 tuş), sonra her birinden 3 tuş aşağı inip akrabasını.',
-   cfg:{game:'chord',soru:'derece',tonlar:[7,5],dereceler:AILE6,pace:'free'}, pass:{n:30,acc:0.85,ms:4500}},
-  {k:'q3', tr:'Altı tonda altı akor',
-   ne:'Hangi tonda olursan ol, o tonun altı akorunu bul. Bölümün sınavı.',
-   cfg:{game:'chord',soru:'derece',tonlar:T6,dereceler:AILE6,pace:'free'}, pass:{n:36,acc:0.85,ms:4500}},
-  {k:'q4', tr:'Aynı işi gören akorlar',
-   ne:'"Ev akoru" sorulunca ev de evin akrabası da doğrudur. Hazırlık için de öyle.',
-   cfg:{game:'chord',soru:'gorev',tonlar:T6,pace:'free'}, pass:{n:30,acc:0.85,ms:4000}},
+  // ---------- 3. Ezgiye akor (kitap 4. bolum: melodi armonizasyonu) ----------
+  {k:'m1', bol:'Ezgiye akor', tr:'Ezginin sesi akorun içinde',
+   ne:'Kısa bir ezginin her sesine bir akor bulursun. Ezgi en üstte, akor altında.',
+   kaz:'Kısa bir ezgiye kendi akorlarını bulabiliyorsun.',
+   cfg:{game:'chord',soru:'ders',ders:'ezgi',tonlar:[0],pace:'free'}, pass:{birlikte:2,n:4}},
+  {k:'m2', tr:'Sol ve Fa majörde',
+   ne:'Aynı yöntem başka tonda.',
+   kaz:'Başka tonda da ezgiye akor bulabiliyorsun.',
+   cfg:{game:'chord',soru:'ders',ders:'ezgi',tonlar:[7,5],pace:'free'}, pass:{birlikte:1,n:4}},
+  {k:'m3', tr:'İki elle: sol el kök',
+   ne:'Sol el akorun kökünü basar, sağ el ezgiyi ve akoru.',
+   kaz:'Bir ezgiyi iki elle, altında akorlarıyla çalabiliyorsun.',
+   cfg:{game:'chord',soru:'ders',ders:'ezgi',tonlar:[0,7,5],ikiEl:true,pace:'free'}, pass:{birlikte:2,n:4}},
 
-  // ---------- 5. Sağ elde ezgi (5) ----------
-  {k:'e0', bol:'Sağ elde ezgi', tr:'Tonun sesleri',
-   ne:'Ev, hazırlık ve gerilim akorlarının bütün sesleri bir araya gelince tonun yedi sesi çıkar. Kökten başla, aşağıdan yukarı çal.',
-   cfg:{game:'scale',scales:['ion'],roots:T3,scaleAsk:'name',pace:'free'}, pass:{n:12,acc:0.85,ms:11000}},
-  {k:'e1', tr:'Arpej: Do majörün akorları',
-   ne:'Akorun seslerini tek tek çık ve in. Akor bir blok olmaktan çıkıp ezgiye dönüşür.',
-   cfg:{game:'arp',ids:aileIds(T1,AILE6),pace:'free'}, pass:{n:18,acc:0.85,ms:7000}},
-  {k:'e2', tr:'Arpej: ev, hazırlık, gerilim üç tonda',
-   ne:'Do, Sol ve Fa majörün üç ana akoru, sesleri tek tek.',
-   cfg:{game:'arp',ids:aileIds(T3,UC),pace:'free'}, pass:{n:27,acc:0.82,ms:6500}},
-  {k:'e3', tr:'Ezgi: akor sesleri, Do majörde',
-   ne:'Dizi arkada döner. Sağ elle yalnızca o anki akorun seslerini çal — yanan tuşlar onlar.',
-   mod:'cal', cfg:{game:'chord',dongu:['tam','fifties'],tonlar:T1,sesler:'akor',pace:'free'}, pass:{n:3,acc:0.67,oran:70,ses:30}},
-  {k:'e4', tr:'Ezgi: akor sesleri, üç tonda',
-   ne:'Akor değişince en yakın yeni sese geç. Sıçrama değil, adım.',
-   mod:'cal', cfg:{game:'chord',dongu:['tam','fifties','iivi'],tonlar:T3,sesler:'akor',pace:'free'}, pass:{n:3,acc:0.67,oran:72,ses:40}},
+  // ---------- 4. Birinci çevrim (kitap 5. bolum) ----------
+  {k:'c1', bol:'Basta orta ses', tr:'Aynı akor, basta orta ses',
+   ne:'Sol el akorun kökü yerine orta sesini basar. Akor aynı, ses daha hafif.',
+   kaz:'Bir akoru basta orta sesiyle çalabiliyorsun (C/E gibi).',
+   cfg:{game:'chord',soru:'ders',ders:'cevrim',tonlar:[0],ikiEl:true,pace:'free'}, pass:{birlikte:3,n:6}},
+  {k:'c2', tr:'Bas adım adım yürür',
+   ne:'Basta orta ses sayesinde sol el zıplamadan, adım adım yürür.',
+   kaz:'Bası adım adım yürüterek akor değiştirebiliyorsun.',
+   cfg:{game:'chord',soru:'ders',ders:'yol',mod:'bas',zincirler:BAS_Z,tonlar:[0],ikiEl:true,pace:'free'}, pass:{birlikte:3,n:6}},
+  {k:'c3', tr:'Sol ve Fa majörde',
+   ne:'Aynısı başka tonda.',
+   kaz:'Basta orta sesi başka tonlarda da kullanabiliyorsun.',
+   cfg:{game:'chord',soru:'ders',ders:['cevrim','yol'],mod:'bas',zincirler:BAS_Z,tonlar:[7,5],ikiEl:true,pace:'free'}, pass:{birlikte:2,n:8}},
 
-  // ---------- 6. İki el (3) ----------
-  {k:'f1', bol:'İki el', tr:'Sol el kök, sağ el akor',
-   ne:'Sol el akorun adındaki notayı pes bölgede tek basar, sağ el en yakın çevrimi çalar. Ev → hazırlık → gerilim → ev, Do majörde.',
-   cfg:{game:'prog',progs:['tam'],tonlar:T1,pace:'free',smooth:true,ikiEl:true}, pass:{n:24,acc:0.85,ms:5500}},
-  {k:'f2', tr:'İki el: akrabalı dört akor',
-   ne:'Sol el notadan notaya, sağ el yerinde. Üç tonda.',
-   cfg:{game:'prog',progs:['fifties','tam'],tonlar:T3,pace:'free',smooth:true,ikiEl:true}, pass:{n:32,acc:0.82,ms:5500}},
-  {k:'f3', tr:'İki el, yalnızca görev adıyla',
-   ne:'Akorun adı yazmaz. Altı tonda, iki elle. Bölümün sınavı.',
-   cfg:{game:'prog',progs:['tam','fifties','iivi'],tonlar:T6,pace:'free',smooth:true,ikiEl:true,gizle:true}, pass:{n:40,acc:0.80,ms:5500}},
+  // ---------- 5. Aynı kalıp, her tonda (kitap 6. bolum: sekanslar) ----------
+  {k:'s1', bol:'Aynı kalıp, her tonda', tr:'Kalıbı tanı',
+   ne:'Bir hareket kurulur, sonra bir ses aşağıdan tekrar edilir.',
+   kaz:'Bir akor kalıbının tekrarını tanıyıp çalabiliyorsun.',
+   cfg:{game:'chord',soru:'ders',ders:'yol',mod:'sekans',zincirler:SEK_PARCA,tonlar:[0],ikiEl:true,pace:'free'}, pass:{birlikte:3,n:6}},
+  {k:'s2', tr:'Bütün zincir',
+   ne:'Sekiz akorluk zincir: evden çıkar, adım adım eve iner.',
+   kaz:'Sekiz akorluk zinciri baştan sona çalabiliyorsun.',
+   cfg:{game:'chord',soru:'ders',ders:'yol',mod:'sekans',zincirler:SEK_TAM,tonlar:[0],ikiEl:true,pace:'free'}, pass:{birlikte:2,n:3}},
+  {k:'s3', tr:'Beşli zinciri, altı tonda',
+   ne:'Kökü hep 5 tuş yukarı giden zincir. Ton değişir, hareket değişmez.',
+   kaz:'Beşli zincirini altı tonda çalabiliyorsun.',
+   cfg:{game:'chord',soru:'ders',ders:'yol',mod:'sekans',zincirler:SEK_BES,tonlar:T6,ikiEl:true,pace:'free'}, pass:{birlikte:2,n:8}},
+  {k:'s4', tr:'Bütün zincir, altı tonda',
+   ne:'Sekiz akorluk zincir başka tonlarda.',
+   kaz:'Uzun zinciri her tonda kurabiliyorsun.',
+   cfg:{game:'chord',soru:'ders',ders:'yol',mod:'sekans',zincirler:SEK_TAM,tonlar:T6,ikiEl:true,pace:'free'}, pass:{birlikte:1,n:4}},
 
-  // ---------- 7. Kulak: tondaki yer (4) ----------
-  {k:'g1', bol:'Kulak: tondaki yer', tr:'Evin ilk üç sesi',
-   ne:'Ton kurulur, bir ses çalınır. Ev sesi mi, bir üstü mü, iki üstü mü? Bul ve piyanoda çal.',
-   cfg:{game:'ear',degs:[1,2,3],len:1,key:0,cad:true,pace:'free'}, pass:{n:15,acc:0.85,ms:6000}},
-  {k:'g2', tr:'Ev akorunun sesleri',
-   ne:'Ev akorunun üç sesinden biri çalınır. Ezgide en sağlam duran sesler bunlar.',
-   cfg:{game:'ear',degs:[1,3,5],len:1,key:0,cad:true,pace:'free'}, pass:{n:15,acc:0.85,ms:6000}},
-  {k:'g3', tr:'Tonun yedi sesi',
-   ne:'Tonun bütün sesleri. Evin hemen altındaki ses eve çekilir; onu duymaya çalış.',
-   cfg:{game:'ear',degs:[1,2,3,4,5,6,7],len:1,key:0,cad:true,pace:'free'}, pass:{n:20,acc:0.80,ms:6500}},
-  {k:'g4', tr:'Gezen ton',
-   ne:'Ton her soruda değişir. Sesin adını değil eve göre yerini duymak zorundasın.',
-   cfg:{game:'ear',degs:[1,2,3,4,5,6,7],len:1,key:'rnd',cad:true,pace:'free'}, pass:{n:20,acc:0.75,ms:7000}},
+  // ---------- 6. Gerilimin süsü (kitap 7. bolum: kadans dort-altilisi) ----------
+  {k:'k1', bol:'Gerilimin süsü', tr:'Ev akoru, basta gerilimin sesi',
+   ne:'Gerilimden hemen önce ev akoru çalınır ama basta gerilimin kökü durur.',
+   kaz:'Cümle sonunu C/G → G → C ile süsleyebiliyorsun.',
+   cfg:{game:'chord',soru:'ders',ders:'yol',mod:'k64',zincirler:K64_Z,tonlar:[0],ikiEl:true,pace:'free'}, pass:{birlikte:3,n:6}},
+  {k:'k2', tr:'Üç tonda',
+   ne:'Aynı süs Sol ve Fa majörde.',
+   kaz:'Bu süsü üç tonda kullanabiliyorsun.',
+   cfg:{game:'chord',soru:'ders',ders:'yol',mod:'k64',zincirler:K64_Z,tonlar:[0,7,5],ikiEl:true,pace:'free'}, pass:{birlikte:2,n:8}},
+  {k:'k3', tr:'Altı tonda',
+   ne:'Re, Si♭ ve La majör de eklenir.',
+   kaz:'Bu süsü altı tonda kullanabiliyorsun.',
+   cfg:{game:'chord',soru:'ders',ders:'yol',mod:'k64',zincirler:K64_Z,tonlar:T6,ikiEl:true,pace:'free'}, pass:{birlikte:1,n:8}},
 
-  // ---------- 8. Yedili gerilim ve beşli zinciri (4) ----------
-  {k:'h1', bol:'Yedili gerilim ve beşli zinciri', tr:'Gerilim + yedili',
-   ne:'Gerilim akoruna bir ses daha eklenir, eve daha çok çeker. Sol majörde Re7 = Re·Fa#·La·Do.',
-   cfg:{game:'chord',soru:'derece',tonlar:T6,dereceler:['I','IV','V7'],pace:'free'}, pass:{n:30,acc:0.85,ms:4500}},
-  {k:'h2', tr:'Yedili gerilimden eve',
-   ne:'Yedili gerilimin iki sesi eve yürür: biri bir tuş iner, biri bir tuş çıkar. Altı tonda.',
-   cfg:{game:'prog',progs:['v7i'],tonlar:T6,pace:'free',smooth:true}, pass:{n:36,acc:0.82,ms:4500}},
-  {k:'h3', tr:'Beşli zinciri',
-   ne:'Evin akrabası → hazırlığın akrabası → gerilim → ev. Her akor bir sonrakinin gerilimi gibi çeker; kulak eve yaklaştığını duyar.',
-   cfg:{game:'prog',progs:['cember'],tonlar:T6,pace:'free',smooth:true}, pass:{n:36,acc:0.82,ms:4200}},
-  {k:'h4', tr:'Uzun tur ve aldatıcı son',
-   ne:'Uzun tur: ev → evin akrabası → hazırlığın akrabası → yedili gerilim → ev. Aldatıcı son: gerilimden sonra ev yerine evin akrabası. Yalnızca görev adıyla.',
-   cfg:{game:'prog',progs:['uzun','aldat'],tonlar:T6,pace:'free',smooth:true,gizle:true}, pass:{n:40,acc:0.80,ms:4500}},
+  // ---------- 7. Yedili gerilim (kitap 8. bolum: V7) ----------
+  {k:'v1', bol:'Yedili gerilim', tr:'Gerilime bir ses: yedili',
+   ne:'Gerilim akoruna dördüncü bir ses eklenir. Eve dönme isteği güçlenir.',
+   kaz:'Yedili gerilimi çalıp eve çözebiliyorsun.',
+   cfg:{game:'chord',soru:'ders',ders:'yol',mod:'yedili',zincirler:V7_Z1,tonlar:[0],ikiEl:true,pace:'free'}, pass:{birlikte:3,n:6}},
+  {k:'v2', tr:'Yedili gerilimle tur, üç tonda',
+   ne:'Yol haritası aynı, yalnızca gerilim yedili.',
+   kaz:'Yedili gerilimi bir cümlenin içinde, üç tonda kullanabiliyorsun.',
+   cfg:{game:'chord',soru:'ders',ders:'yol',mod:'yedili',zincirler:V7_Z2,tonlar:[0,7,5],ikiEl:true,pace:'free'}, pass:{birlikte:2,n:8}},
+  {k:'v3', tr:'Altı tonda',
+   ne:'Re, Si♭ ve La majör de eklenir.',
+   kaz:'Yedili gerilimi altı tonda kullanabiliyorsun.',
+   cfg:{game:'chord',soru:'ders',ders:'yol',mod:'yedili',zincirler:V7_Z2,tonlar:T6,ikiEl:true,pace:'free'}, pass:{birlikte:1,n:8}},
 
-  // ---------- 9. Minör ton (4) ----------
-  {k:'i1', bol:'Minör ton', tr:'La minörün akorları',
-   ne:'La minör, Do majörün akrabası: aynı sesler, ev La. Ev Lam, hazırlık Rem, gerilim Mi MAJÖR (Sol#).',
-   cfg:{game:'chord',soru:'derece',minor:true,tonlar:[9],dereceler:['i','iv','V','mIII','mVI'],sira:true,pace:'free'}, pass:{n:30,acc:0.85,ms:4500}},
-  {k:'i2', tr:'Minör tam tur',
-   ne:'Ev → hazırlık → gerilim → ev, minörde. La, Mi ve Re minörde.',
-   cfg:{game:'prog',progs:['mkad'],tonlar:MT3,pace:'free',smooth:true}, pass:{n:32,acc:0.85,ms:4000}},
-  {k:'i3', tr:'Minör dört akor',
-   ne:'Ev → akraba majörün hazırlığı → hazırlık → gerilim. Minör tonun en çok kullanılan dört akoru.',
-   cfg:{game:'prog',progs:['mkad2','mkad'],tonlar:MT3,pace:'free',smooth:true}, pass:{n:32,acc:0.82,ms:4200}},
-  {k:'i4', tr:'Minörde görev',
-   ne:'Minör tonda ev, hazırlık ve gerilim akorunu bul. Bölümün sınavı.',
-   cfg:{game:'chord',soru:'gorev',minor:true,tonlar:MT3,pace:'free'}, pass:{n:30,acc:0.85,ms:4000}},
+  // ---------- 8. Cümle sonları (kitap 9. bolum: kadanslar) ----------
+  {k:'n1', bol:'Cümle sonları', tr:'Tam son, yarım son',
+   ne:'Cümle ya evde biter ya gerilimde durur. İkisini çalıp farkını duyarsın.',
+   kaz:'Tam sonu ve yarım sonu çalıp ayırt edebiliyorsun.',
+   cfg:{game:'chord',soru:'ders',ders:'son',sonlar:['tam','yarim'],tonlar:[0],ikiEl:true,pace:'free'}, pass:{birlikte:2,n:6}},
+  {k:'n2', tr:'Aldatıcı son, âmin sonu',
+   ne:'İki son daha: biri kulağı şaşırtır, biri yumuşakça kapanır.',
+   kaz:'Dört cümle sonunu da çalabiliyorsun.',
+   cfg:{game:'chord',soru:'ders',ders:'son',sonlar:['aldat','amin'],tonlar:[0],ikiEl:true,pace:'free'}, pass:{birlikte:2,n:6}},
+  {k:'n3', tr:'Sonu sen getir',
+   ne:'Son türü ve ilk akorlar yazar, son akor "?" olur. Onu sen bulursun.',
+   kaz:'İstenen sonu her tonda kendin getirebiliyorsun.',
+   cfg:{game:'chord',soru:'ders',ders:'son',sonlar:['tam','yarim','aldat','amin'],gizli:true,tonlar:[0,7,5],ikiEl:true,pace:'free'}, pass:{birlikte:2,n:8}},
 
-  // ---------- 10. On iki ton (4) ----------
-  {k:'j1', bol:'On iki ton', tr:'Altı akor, on iki tonda',
-   ne:'Bütün majör tonlar. Sıra aynı, yer değişiyor.',
-   cfg:{game:'chord',soru:'derece',tonlar:ALL12,dereceler:AILE6,pace:'free'}, pass:{n:48,acc:0.82,ms:4500}},
-  {k:'j2', tr:'Görev, on iki tonda',
-   ne:'Hangi tonda olursan ol: ev, hazırlık, gerilim.',
-   cfg:{game:'chord',soru:'gorev',tonlar:ALL12,pace:'free'}, pass:{n:48,acc:0.82,ms:4500}},
-  {k:'j3', tr:'Diziler, on iki tonda',
-   ne:'Tam tur, hazırlığın akrabası, beşli zinciri, yedili gerilim. Yalnızca görev adıyla.',
-   cfg:{game:'prog',progs:['tam','iivi','cember','v7i','fifties'],tonlar:ALL12,pace:'free',smooth:true,gizle:true}, pass:{n:48,acc:0.80,ms:4500}},
-  {k:'j4', tr:'İki el, on iki tonda',
-   ne:'Sol el bas, sağ el en yakın çevrim, her tonda. Bölümün sınavı.',
-   cfg:{game:'prog',progs:['tam','iivi','v7i'],tonlar:ALL12,pace:'free',smooth:true,ikiEl:true,gizle:true}, pass:{n:48,acc:0.80,ms:5500}},
-
-  // ---------- 11. Doğaçlama (4) ----------
-  {k:'k1', bol:'Doğaçlama', tr:'Ezgi: tonun bütün sesleri',
-   ne:'Akor sesleri arasına komşu tuşlarla geç. Vurgulu yerde yine akor sesine bas.',
-   mod:'cal', cfg:{game:'chord',dongu:['tam','fifties','iivi'],tonlar:T3,sesler:'ton',pace:'free'}, pass:{n:3,acc:0.67,oran:85,ses:40}},
-  {k:'k2', tr:'Beşli zinciri üstünde ezgi',
-   ne:'Akorlar her ölçüde bir sonrakine gerilim gibi çeker. Akor seslerinden akor seslerine adımla yürü.',
-   mod:'cal', cfg:{game:'chord',dongu:['cember','uzun'],tonlar:T6,sesler:'akor',pace:'free'}, pass:{n:3,acc:0.67,oran:72,ses:45}},
-  {k:'k3', tr:'Minörde ezgi',
-   ne:'Minör tonda, tam tur ve dört akor üstünde. Gerilim gelince Sol# yanar.',
-   mod:'cal', cfg:{game:'chord',dongu:['mkad','mkad2'],tonlar:MT3,sesler:'ton',pace:'free'}, pass:{n:3,acc:0.67,oran:85,ses:45}},
-  {k:'k4', tr:'On iki tonda ezgi',
-   ne:'Ton rastgele, dizi rastgele. Hangisi dönerse dönsün sağ elle ezgi kurarsan müfredat biter.',
-   mod:'cal', cfg:{game:'chord',dongu:['tam','fifties','iivi','cember','uzun'],tonlar:ALL12,sesler:'ton',pace:'free'}, pass:{n:4,acc:0.75,oran:85,ses:50}},
+  // ---------- 9. Ezgiyi süslemek (kitap 10. bolum: akordisi sesler) ----------
+  {k:'z1', bol:'Ezgiyi süslemek', tr:'Geçiş sesi',
+   ne:'Sol el akoru tutar. Sağ el iki akor sesi arasından adım adım geçer.',
+   kaz:'Akorda olmayan bir sesi geçiş sesi olarak kullanabiliyorsun.',
+   cfg:{game:'chord',soru:'ders',ders:'sus',sus:['gecis'],tonlar:[0],pace:'free'}, pass:{birlikte:3,n:6}},
+  {k:'z2', tr:'Komşu ses',
+   ne:'Akor sesinden bir adım çıkıp geri dönmek.',
+   kaz:'Komşu sesle ezgiyi süsleyebiliyorsun.',
+   cfg:{game:'chord',soru:'ders',ders:'sus',sus:['komsu'],tonlar:[0],pace:'free'}, pass:{birlikte:3,n:6}},
+  {k:'z3', tr:'İkisi bir arada, üç tonda',
+   ne:'Geçiş sesi ve komşu ses karışık, Sol ve Fa majör de var.',
+   kaz:'Ezgiyi akordışı seslerle her tonda süsleyebiliyorsun.',
+   cfg:{game:'chord',soru:'ders',ders:'sus',sus:['gecis','komsu'],tonlar:[0,7,5],pace:'free'}, pass:{birlikte:2,n:8}},
 ];
 const BOLUM_HEDEF={
   'Ton ve akorları':'Bir tonun yedi sesini ve yedi akorunu kendin kurarsın.',
   'Elin yerinden kalkmadan':'Akordan akora elini kaldırmadan, iki elle geçersin.',
-  'Akor kelimeleri':'Majör ve minör üçlüleri düşünmeden basarsın.',
-  'Ev, hazırlık, gerilim':'Hangi tonda olursan ol, ev, hazırlık ve gerilim akorlarını bulursun.',
-  'Akraba minörler':'Bir tonun altı akorunu bilirsin: üç majör ve akrabaları.',
-  'Geçiş: el yerinde kalır':'Akordan akora elini gezdirmeden, ortak sesi bırakarak geçersin.',
-  'Sağ elde ezgi':'Dönen akorların üstünde akor sesleriyle ezgi kurarsın.',
-  'İki el':'Sol el bas, sağ el akor: bir diziye iki elle eşlik edersin.',
-  'Kulak: tondaki yer':'Duyduğun sesin eve göre yerini bulup çalarsın.',
-  'Yedili gerilim ve beşli zinciri':'Yedili gerilimi eve çözer, beşli zinciriyle eve yürürsün.',
-  'Minör ton':'Minör tonun ev, hazırlık ve gerilim akorlarını bilirsin.',
-  'On iki ton':'Bütün bunları on iki tonun hepsinde yaparsın.',
-  'Doğaçlama':'Hangi tonda hangi dizi dönerse dönsün, sağ elle ezgi kurarsın.',
+  'Ev, hazırlık, gerilim':'Her akorun görevini bilir, yol haritasına göre sıradaki akoru seçersin.',
+  'Ezgiye akor':'Kısa bir ezgiye kendi akorlarını bulup iki elle çalarsın.',
+  'Basta orta ses':'Akorları basta orta sesle çalar, bası adım adım yürütürsün.',
+  'Aynı kalıp, her tonda':'Bir akor kalıbını tanır, onu her tonda kurarsın.',
+  'Gerilimin süsü':'Cümle sonunu ev akoruyla, basta gerilimin sesiyle süslersin.',
+  'Yedili gerilim':'Yedili gerilimi çalar ve eve doğru çözersin.',
+  'Cümle sonları':'Dört cümle sonunu tanır ve istenen sonu getirirsin.',
+  'Ezgiyi süslemek':'Ezgiyi akorda olmayan seslerle doğru biçimde süslersin.',
 };
 const mfStep =()=>MUFREDAT[Math.min(store.mf.lvl,MUFREDAT.length-1)];
 const egStep =()=>EGZERSIZ[Math.min(store.eg.lvl,EGZERSIZ.length-1)];
@@ -3315,7 +3336,7 @@ if(!store.ear)    store.ear   ={lvl:0,recent:[],active:false};
 if(!store.mf)     store.mf    ={lvl:0,recent:[],active:true};   // egitim merdiveni
 // 2026-11-09 mufredat armoni uzerine yeniden yazildi; eski adim numaralari baska
 // adimlari gosterir. Bir kerelik sifirlama (yarim oturum da atilir).
-if(![3,4,5,6].includes(store.mfSurum)){ store.mf={lvl:0,recent:[],active:true}; store.mfSurum=6; store.seans=null; store.yolSon=null; }
+if(![3,4,5,6,7].includes(store.mfSurum)){ store.mf={lvl:0,recent:[],active:true}; store.mfSurum=7; store.seans=null; store.yolSon=null; }
 // 2026-11-11: 2. ve 3. bolum (ton ailesi, gorev) gorev adlari + sira ile yeniden kuruldu,
 // gam adimi 5. bolume tasindi. Surum 3 adim numaralari yeni yerlerine esleniyor.
 if(store.mfSurum===3){
@@ -3332,6 +3353,8 @@ if(store.mfSurum===4){
 // 2026-12-16: mufredat "Temel Armoni" kitabinin sirasina gore yeniden kuruluyor (once ogret,
 // sonra sina). Eski adimlar yeni adimlara denk dusmuyor: egitim bastan.
 if(store.mfSurum===5){ store.mf={lvl:0,recent:[],active:true}; store.mfSurum=6; store.seans=null; store.yolSon=null; }
+// 2026-12-16: eski bolumler (2. bolumden sonrasi) kitaba gore yenileriyle degisti; ilk 10 adim ayni.
+if(store.mfSurum===6){ if(store.mf.lvl>=10){ store.mf={lvl:10,recent:[],active:true}; store.seans=null; } store.mfSurum=7; store.yolSon=null; }
 if(!store.eg)     store.eg    ={lvl:0,recent:[],active:false};  // EGZERSIZ (teknik) merdiveni
 if(!store.daily)  store.daily={d:'',n:0,hit:false};
 if(!store.goal)   store.goal=60;
@@ -5055,18 +5078,22 @@ function parTuru(a,b){
 // Adimin gorev listesi (her biri bir kez torbadan cekilir)
 function dersGorevleri(cfg){
   const T=(cfg.tonlar&&cfg.tonlar.length)? cfg.tonlar : [0], out=[];
-  if(cfg.ders==='gam') T.forEach(k=>['yukari','asagi'].forEach(y=>out.push({tur:'gam',key:k,yon:y})));
-  else if(cfg.ders==='ustune') T.forEach(k=>{ for(let d=0;d<7;d++) out.push({tur:'ustune',key:k,d}); });
-  else if(cfg.ders==='gecis'){
+  [].concat(cfg.ders).forEach(tur=>{
+  if(tur==='gam') T.forEach(k=>['yukari','asagi'].forEach(y=>out.push({tur:'gam',key:k,yon:y})));
+  else if(tur==='ustune') T.forEach(k=>{ for(let d=0;d<7;d++) out.push({tur:'ustune',key:k,d}); });
+  else if(tur!=='gecis') dersGorevleri2(cfg,T,tur,out);
+  else {
     const turler=cfg.par||['iki'];
     T.forEach(k=>turler.forEach(t=>(t==='zincir'? ZINCIR : PAR[t]).forEach(p=>{
       if(t==='yok') [0,1,2].forEach(inv=>out.push({tur:'gecis',key:k,par:p,inv}));
       else out.push({tur:'gecis',key:k,par:p,zincir:t==='zincir'}); })));
   }
+  });
   return out;
 }
 function dersKur(g,iki){
   const ikiEl= iki!==undefined? iki : !!cfgH.ikiEl, ton=tonAd(g.key,false)+'de';
+  if(['yol','sec','ezgi','sus'].includes(g.tur)) return dersKur2(g,ikiEl);
   if(g.tur==='gam'){
     const G=dersGam(g.key);
     let n=G.notes.slice(), ad=G.ad.slice();
@@ -5120,6 +5147,247 @@ function dersKur(g,iki){
   return {bas:cs.map(c=>c.sym).join(' → '), alt:ton+(g.zincir? '' : ' · '+KURAL_AD[parTuru(cs[0],cs[1])]),
     parca, neden, ipucu:null, cal:parca.map(p=>({akor:p.notes})), kok:cs[0], gecis:true};
 }
+// ================= DERS MOTORU 2: yol, sec, ezgi, cevrim, sekans, sus =================
+// Ders akoru: sadelestirme ayarindan bagimsiz (V7 hep V7 kalsin)
+function dersAk(deg,key){ const D=DEG[deg]; return byId[QUAL[D.q].idp+((key+D.iv)%12)]; }
+// Akorun i. sesinin yazimi: {tr, lat}
+function dersSes(c,i){
+  const q=QUAL[c.q], dg=q.dg||q.iv.map((_,j)=>[1,3,5,7,9][j]||1);
+  return spellAt(c.rs||PC_LAT[c.root], dg[i], (c.root+q.iv[i])%12);
+}
+const dersSesAd=(c,i)=>{ const t=dersSes(c,i); return trOn()? t.tr : t.lat; };
+// Nota adina belirtme hal eki: Do'yu, Re'yi, Fa'yı, Sol'ü, Fa#'i, Si♭'ü
+function ekI(ad){
+  if(/#$/.test(ad)) return ad+'’i'; if(/♭$/.test(ad)) return ad+'’ü'; if(ad==='Sol') return 'Sol’ü';
+  const lat={C:'i',D:'i',E:'i',F:'i',G:'i',A:'ı',B:'i'}; if(lat[ad]) return ad+'’y'+lat[ad];
+  const v=(ad.match(/[aeıioöuü]/gi)||['e']).pop().toLowerCase(), u={a:'ı',ı:'ı',e:'i',i:'i',o:'u',u:'u',ö:'ü',ü:'ü'}[v];
+  return ad+'’'+(/[aeıioöuü]$/i.test(ad)? 'y' : '')+u;
+}
+const dersSym=(c,inv)=> inv? c.sym+'/'+dersSes(c,inv).lat : c.sym;
+// Gorevler (yol haritasi): ev -> her yere, hazirlik -> gerilim, gerilim -> ev
+const GOR={I:'ev', vi:'ev', IV:'haz', ii:'haz', V:'ger', V7:'ger'};
+const GOR_AD={ev:'ev', haz:'hazırlık', ger:'gerilim'};
+const GOR_YOL={ev:'evden her yere gidilir', haz:'hazırlıktan gerilime gidilir', ger:'gerilimden eve dönülür'};
+function yolUygun(a,b){
+  if(a===b) return true;
+  const x=GOR[a], y=GOR[b];
+  if(x==='ev') return !!y;
+  if(x==='haz') return y==='ger' || (a==='IV' && b==='ii');
+  if(x==='ger') return y==='ev';
+  return false;
+}
+const gorAd=d=> GOR[d]? GOR_AD[GOR[d]]+(d==='vi'||d==='ii'? ' (akraba)' : '') : '';
+// En az hareketle: her ses hedef seslerden birine, toplam yol en kisa
+function yakinKur(prev,pcs){
+  const a=[...prev].sort((x,y)=>x-y), n=pcs.length;
+  const perm=(L)=> L.length<=1? [L] : L.flatMap((x,i)=>perm([...L.slice(0,i),...L.slice(i+1)]).map(r=>[x,...r]));
+  const yakin=(from,pc)=>{ let best=null; for(let k=-2;k<=2;k++){ const b=from-((from-pc)%12+12)%12+12*k;
+      if(best===null || Math.abs(b-from)<Math.abs(best-from)) best=b; } return best; };
+  let iyi=null, iyiT=1e9;
+  perm([...Array(n).keys()]).forEach(p=>{
+    const out=a.slice(0,n).map((x,i)=>yakin(x,pcs[p[i]])); let t=0; out.forEach((x,i)=>t+=Math.abs(x-a[i])+3*Math.max(0,55-x)+3*Math.max(0,x-79));
+    if(new Set(out).size===n && t<iyiT){ iyiT=t; iyi=out; }
+  });
+  return iyi.sort((x,y)=>x-y);
+}
+// Sag elin basacagi sesler: ucluyse akorun tamami, yediliyse kok haric (kok sol elde)
+const sagPcs=c=>{ const p=pcsOf(c); return p.length>3? p.slice(1) : p; };
+const ilkSag=c=>{ let v=voicing(c,0); if(v.length>3) v=yakinKur([59,62,65],sagPcs(c)); while(v[0]>66) v=v.map(x=>x-12); while(v[0]<53) v=v.map(x=>x+12); return v; };
+function basYakin(pc,onceki,sagAlt){
+  let b= onceki==null? basNota(pc) : onceki-((onceki-pc)%12+12)%12;
+  if(onceki!=null && onceki-b>6) b+=12;
+  while(b>55 || b>sagAlt-3) b-=12;   // bas sol elde: Re2..Sol3
+  while(b<38) b+=12;
+  return b;
+}
+// Spec: 'IV' ya da 'I/1' (1 = basta orta ses, 2 = basta ust ses)
+const specAc=s=>{ const [d,i]=String(s).split('/'); return {d, inv:+(i||0)}; };
+// Bir akor dizisini iki el kurallariyla kurar: [{c,d,inv,sag,bas,notes,bpc}]
+function dersYuru(spec,key,ikiEl){
+  const out=[];
+  spec.map(specAc).forEach((s,i)=>{
+    const c=dersAk(s.d,key), bpc=(c.root+QUAL[c.q].iv[s.inv])%12;
+    let sag;
+    if(!i) sag=ilkSag(c);
+    else{
+      const o=out[i-1], hedef=sagPcs(c);
+      const bh= ikiEl? basYakin(bpc,o.bas,o.sag[0])-o.bas : kokYakin(o.c,c);
+      sag=(hedef.length===3 && pcsOf(c).length===3 && parTuru(o.c,c)==='yok' && bh)
+        ? dersTers(o.sag,c,bh>0?1:-1) : yakinKur(o.sag,hedef);
+      if(sag[0]<55 || sag[sag.length-1]>79) sag=yakinKur(o.sag,hedef);
+    }
+    const bas= ikiEl? basYakin(bpc, i? out[i-1].bas : null, sag[0]) : null;
+    out.push({c, d:s.d, inv:s.inv, sag, bas, bpc, notes: ikiEl? [bas,...sag] : sag});
+  });
+  return out;
+}
+const dersParcaYap=(x,ikiEl)=>({notes:x.notes, kontrol: ikiEl? 'bas' : 'kume', bpc:x.bpc, ad:dersSym(x.c,x.inv), c:x.c, deg:x.d, ikiEl});
+// Gecis satirlari: sag elin hareketi + bas
+function dersHareketSat(a,b,ikiEl){
+  const h=dersHareket(a.sag,b.sag);
+  let s='';
+  if(h.kalan.length) s+=h.kalan.join(' ve ')+' yerinde'+(h.giden.length?', ':'');
+  s+=h.giden.join(', ');
+  if(ikiEl && a.bas!==b.bas){ const d=b.bas-a.bas;
+    s='Bas '+dersNe(a.bas)+' → '+dersNe(b.bas)+' ('+Math.abs(d)+' tuş '+(d>0?'yukarı':'aşağı')+'). Sağ el: '+(s||'yerinde'); }
+  else if(ikiEl) s='Bas '+dersNe(a.bas)+' yerinde. Sağ el: '+(s||'yerinde');
+  return s;
+}
+// Cumle sonlari
+const SONLAR={
+  tam:  {ad:'Tam son',      z:[['I','IV','V','I'],['I','ii','V','I']],   ne:'Tam son: gerilim → ev. Cümle biter, nokta gibi.'},
+  yarim:{ad:'Yarım son',    z:[['I','vi','ii','V'],['I','IV','I','V']],  ne:'Yarım son: gerilimde durur. Virgül gibi, devamı gelecek.'},
+  aldat:{ad:'Aldatıcı son', z:[['I','IV','V','vi'],['I','ii','V','vi']], ne:'Aldatıcı son: gerilim eve değil evin akrabasına gider. Kulak eve hazırken şaşırır.'},
+  amin: {ad:'Âmin sonu',    z:[['I','V','I','IV','I'],['I','vi','IV','I']], ne:'Âmin sonu: hazırlıktan eve. Gerilimsiz, yumuşak kapanış.'},
+};
+// Ezgiler: tonun sesleri (0 = ev sesi, -1 = altindaki, 7 = bir oktav ust)
+const EZGI=[[2,3,1,0],[0,5,6,7],[4,5,1,0],[2,1,0,-1,0],[4,5,3,1,0],[4,3,1,-1,0]];
+const EZ_AK=['I','IV','V','vi','ii'];   // tercih sirasi
+const ezNota=(key,s)=>tonikNota(key)+GAM_IV[((s%7)+7)%7]+12*Math.floor(s/7);
+// Ezgi sesi en ustte, akorun diger sesleri hemen altinda
+function ustteKur(c,m){
+  const out=[m];
+  pcsOf(c).filter(p=>p!==pcOf(m)).forEach(p=>out.push(m-(((pcOf(m)-p)%12+12)%12||12)));
+  return out.sort((x,y)=>x-y);
+}
+function ezgiAdaylar(key,ez){
+  return ez.map((s,i)=>{
+    const m=ezNota(key,s), son=i===ez.length-1, onceki=i===ez.length-2;
+    return EZ_AK.filter(d=>{
+      if(son) return d==='I'; if(onceki) return d==='V'; if(!i) return GOR[d]==='ev';
+      return pcsOf(dersAk(d,key)).includes(pcOf(m)); }).filter(d=>pcsOf(dersAk(d,key)).includes(pcOf(m)));
+  });
+}
+// Onerilen yol: tercih sirasiyla, kurala uyan ilk tam yol
+function ezgiOneri(ad){
+  const yol=[];
+  const ara=i=>{ if(i===ad.length) return true;
+    for(const d of ad[i]){ if(i && !yolUygun(yol[i-1],d)) continue; yol.push(d); if(ara(i+1)) return true; yol.pop(); }
+    return false; };
+  return ara(0)? yol : null;
+}
+// Sus: akor sesleri arasinda gecis sesi ve komsu ses
+const SUS={
+  gecis:[['I',[2,3,4]],['I',[4,3,2]],['I',[0,1,2]],['V',[6,7,8]],['V',[8,7,6]],['IV',[5,6,7]],['IV',[3,4,5]]],
+  komsu:[['I',[2,3,2]],['I',[4,5,4]],['I',[7,6,7]],['V',[6,7,6]],['V',[4,5,4]],['IV',[5,4,5]],['IV',[7,8,7]]],
+};
+const solAkor=c=>{ let v=voicing(c,0); const k=48+((v[0]-48)%12+12)%12-v[0]; return v.map(x=>x+k); };
+
+// ---- Gorev listesi ----
+function dersGorevleri2(cfg,T,tur,out){
+  if(tur==='yol') T.forEach(k=>(cfg.zincirler||[]).forEach(z=>out.push({tur:'yol',key:k,z,mod:cfg.mod||'gorev'})));
+  else if(tur==='son') T.forEach(k=>(cfg.sonlar||[]).forEach(s=>SONLAR[s].z.forEach(z=>out.push({tur:'yol',key:k,z,mod:'son',son:s,gizli:!!cfg.gizli}))));
+  else if(tur==='cevrim') T.forEach(k=>['I','IV','V','ii','vi'].forEach(d=>out.push({tur:'yol',key:k,z:[d,d+'/1'],mod:'cevrim'})));
+  else if(tur==='sec') T.forEach(k=>['I','vi','IV','ii','V'].forEach(a=>['I','vi','IV','ii','V'].forEach(b=>{
+    if(a!==b && yolUygun(a,b)) out.push({tur:'sec',key:k,a,b}); })));
+  else if(tur==='ezgi') T.forEach(k=>EZGI.forEach((ez,i)=>out.push({tur:'ezgi',key:k,ez:i})));
+  else if(tur==='sus') T.forEach(k=>(cfg.sus||['gecis']).forEach(t=>SUS[t].forEach(f=>out.push({tur:'sus',key:k,t,d:f[0],f:f[1]}))));
+}
+// ---- Gorevi kur ----
+function dersKur2(g,ikiEl){
+  const ton=tonAd(g.key,false)+'de';
+  if(g.tur==='yol'){
+    const L=dersYuru(g.z,g.key,ikiEl), parca=L.map(x=>dersParcaYap(x,ikiEl));
+    const neden=[];
+    if(g.mod==='gorev') neden.push({t:L.map(x=>x.c.sym+' '+gorAd(x.d)).join(' → '), yalniz:true});
+    if(g.mod==='son') neden.push({t:SONLAR[g.son].ne, yalniz:true});
+    if(g.mod==='cevrim') neden.push({t:'Aynı akor; yalnızca bas değişir: '+dersSesAd(L[0].c,0)+' yerine orta ses '+dersSesAd(L[0].c,1)+'.', yalniz:true});
+    if(g.mod==='bas') neden.push({t:'Bas: '+L.map(x=>dersNe(x.bas)).join(' → ')+(L.every((x,i)=>!i||Math.abs(x.bas-L[i-1].bas)<=2)? ' — adım adım' : ''), yalniz:true});
+    if(g.mod==='sekans'){
+      const ad=L.map(x=>dersSesAd(x.c,0));
+      neden.push({t: L.every((x,i)=>!i||((x.c.root-L[i-1].c.root)%12+12)%12===5)
+        ? 'Her akorun kökü bir öncekinin 5 tuş yukarısı: '+ad.join(' → ')
+        : 'Kökler ikişer ikişer: '+ad.reduce((a,x,i)=>a+(i? (i%2? ' → ' : ' | ') : '')+x,'')+' — her çift bir öncekinin bir ses aşağısı', yalniz:true});
+    }
+    if(g.mod==='k64'){ const i=L.findIndex(x=>x.inv===2);
+      if(i>=0) neden.push({t:L[i].c.sym+'/'+dersSes(L[i].c,2).lat+': '+dersSesAd(L[i].c,0)+' akoru ama basta '+dersSesAd(L[i].c,2)
+        +'. Bas yerinde kalır, üstteki iki ses birer adım inip gerilime döner.', yalniz:true}); }
+    if(g.mod==='yedili'){ const x=L.find(x=>x.d==='V7');
+      if(x) neden.push({t:x.c.sym+' = '+chordSpell(x.c).join('-')+'. Çözülme: '+dersSesAd(x.c,1)+' bir tuş yukarı, '+dersSesAd(x.c,3)+' bir tuş aşağı.', yalniz:true}); }
+    // Her gecisin nedeni o akora gelince yazar (uzun dizide satirlar ust uste binmesin)
+    parca.forEach((p,i)=>{ if(!i) return;
+      const a=L[i-1], b=L[i], sat=[];
+      if(g.mod==='gorev' && GOR[a.d] && GOR[b.d] && GOR[a.d]!==GOR[b.d]) sat.push({t:a.c.sym+' → '+b.c.sym+': '+GOR_YOL[GOR[a.d]], yalniz:true});
+      else if(ikiEl && pcsOf(b.c).length===3 && pcsOf(a.c).length===3 && parTuru(a.c,b.c)==='yok') sat.push({t:a.c.sym+' → '+b.c.sym+': ortak ses yok, sağ el basın tersine', yalniz:true});
+      sat.push({t:dersHareketSat(a,b,ikiEl), sonra:true});
+      p.neden=sat; });
+    const basAd=parca.map(p=>p.ad).join(' → ');
+    if(g.gizli) parca[parca.length-1].gizli=true;
+    const it={bas:(g.son? SONLAR[g.son].ad+': ' : '')+basAd,
+      basGizli: g.gizli? SONLAR[g.son].ad+': '+parca.slice(0,-1).map(p=>p.ad).join(' → ')+' → ?' : null,
+      alt:ton+(ikiEl? ' · sol el bas, sağ el akor' : ''), parca, neden, ipucu:null,
+      cal:parca.map(p=>({akor:p.notes})), kok:L[0].c, gecis:true};
+    return it;
+  }
+  if(g.tur==='sec'){
+    const L=dersYuru([g.a,g.b],g.key,ikiEl), A=L[0];
+    const ops=EZ_AK.filter(d=>d!==g.a && yolUygun(g.a,d));
+    const alts=ops.map(d=>{ const y=dersYuru([g.a,d],g.key,ikiEl)[1]; return {deg:d, c:y.c, notes:y.notes}; });
+    const oneri=alts.find(x=>x.deg===g.b);
+    const p0=dersParcaYap(A,ikiEl);
+    const p1={notes:oneri.notes, alts, oneri, kontrol:'secenek', ikiEl, ad:'?', hepsi:new Set(alts.flatMap(x=>pcsOf(x.c))),
+      dy:{bir:'Yanan akora geç', ken:'Kurala uyan bir akor çal'},
+      neden:[{t:A.c.sym+' '+GOR_AD[GOR[g.a]]+': '+GOR_YOL[GOR[g.a]]+'.', yalniz:true},
+             {t:'Olabilecekler: '+alts.map(x=>x.c.sym+' ('+gorAd(x.deg)+')').join(', '), sonra:true}]};
+    return {bas:A.c.sym+' → ?', alt:ton+' · '+A.c.sym+' '+GOR_AD[GOR[g.a]]+', sıradakini sen seç',
+      parca:[p0,p1], neden:[{t:'Yol: evden her yere · hazırlıktan gerilime · gerilimden eve', yalniz:true}],
+      ipucu:null, cal:[{akor:A.notes},{akor:oneri.notes}], kok:A.c, gecis:true};
+  }
+  if(g.tur==='ezgi'){
+    const ez=EZGI[g.ez], ad=ezgiAdaylar(g.key,ez), yol=ezgiOneri(ad)||ad.map(x=>x[0]);
+    const parca=ez.map((s,i)=>{
+      const m=ezNota(g.key,s), mAd=dersNe(m);
+      const alts=ad[i].map(d=>{ const c=dersAk(d,g.key), sag=ustteKur(c,m);
+        const notes= ikiEl? [basYakin(c.root,null,sag[0]),...sag] : sag; return {deg:d, c, notes}; });
+      const oneri=alts.find(x=>x.deg===yol[i])||alts[0];
+      return {notes:oneri.notes, alts, oneri, kontrol:'secenek', ust:pcOf(m), ikiEl, yol:true, ad:mAd,
+        hepsi:new Set(alts.flatMap(x=>pcsOf(x.c))),
+        dy:{bir:mAd+': yanan akoru bas, '+mAd+' en üstte', ken:ekI(mAd)+' içeren akoru bas, '+mAd+' en üstte'},
+        nedenF:(prev)=>{
+          const sat=[];
+          if(i===ez.length-1) sat.push({t:'Son ses: cümle evde biter.', yalniz:true});
+          else if(i===ez.length-2) sat.push({t:'Sondan bir önceki: gerilim (sonra ev gelecek).', yalniz:true});
+          else if(!i) sat.push({t:'İlk akor ev olsun: önce tonu kur.', yalniz:true});
+          else if(prev && GOR[prev.deg]) sat.push({t:'Önceki '+prev.c.sym+' '+GOR_AD[GOR[prev.deg]]+': '+GOR_YOL[GOR[prev.deg]]+'.', yalniz:true});
+          sat.push({t:ekI(mAd)+' içeren: '+alts.map(x=>x.c.sym+' ('+chordSpell(x.c).join('-')+')').join(', '), sonra:true});
+          return sat; }};
+    });
+    return {bas:parca.map(p=>p.ad).join(' – '), alt:ton+' · her sese bir akor, ezgi en üstte',
+      parca, neden:[{t:'Ezginin sesi akorun içinde olmalı ve en üstte çalınmalı.', yalniz:true}],
+      ipucu:null, cal:parca.map(p=>({akor:p.notes})), kok:dersAk('I',g.key)};
+  }
+  // sus: sol el akoru tutar, sag el uc sesli figur
+  const c=dersAk(g.d,g.key), sol=solAkor(c), ns=g.f.map(s=>ezNota(g.key,s)), ad=ns.map(dersNe);
+  const dis=ad[1], gec=g.t==='gecis';
+  return {bas:c.sym+': '+ad.join(' – '), alt:ton+' · '+(gec? 'geçiş sesi' : 'komşu ses'),
+    parca:[{notes:sol, kontrol:'kume', ad:'sol el '+c.sym, dy:{bir:'Sol el: yanan akoru bas ve tut', ken:'Sol el: '+c.sym+' akorunu bas ve tut'}},
+           {notes:ns, sira:true, ad:'ezgi'}],
+    neden:[{t: gec? 'Geçiş sesi: iki akor sesi arasından adım adım geçilir.' : 'Komşu ses: akor sesinden bir adım çıkıp geri dönülür.', yalniz:true},
+           {t:dis+' '+c.sym+' akorunda yok ('+chordSpell(c).join('-')+'): '+(gec? ad[0]+'’dan '+ad[2]+'’ya giderken aradan geçiyor.' : ad[0]+'’ya dönmeden önce bir adım çıkıyor.'), sonra:true}],
+    ipucu:null, cal:[{akor:sol},{sira:ns}], kok:c, gecis:true};
+}
+// Secenekli parca: hangi akorlar kabul (onceki secime gore yol kurali)
+function dersIzinli(p){
+  if(!p.yol || !dersSu.pi) return p.alts;
+  const prev=dersSu.secim[dersSu.pi-1];
+  const L= prev? p.alts.filter(a=>yolUygun(prev.deg,a.deg)) : p.alts;
+  return L.length? L : p.alts;
+}
+function dersAltKontrol(p,bas){
+  if(!bas.length) return null;
+  const set=new Set(bas.map(pcOf)), ust=pcOf(bas[bas.length-1]), alt=pcOf(bas[0]);
+  let aday=false;
+  for(const a of dersIzinli(p)){
+    const w=new Set(pcsOf(a.c));
+    if([...set].some(x=>!w.has(x))) continue;
+    if(set.size<w.size){ aday=true; continue; }
+    if(p.ust!=null && ust!==p.ust) continue;
+    if(p.ikiEl && alt!==a.c.root) continue;
+    dersSu.secim[dersSu.pi]=a; return true;
+  }
+  return aday? null : false;
+}
+
 function nextDers(){
   clearTimeout(dersZam);
   const st_=dersAdim(), L=dersGorevleri(st_.cfg);
@@ -5127,13 +5395,13 @@ function nextDers(){
   const S=dersDurum();
   const i=torbaCek('ders_'+st_.k, L.map((_,j)=>j), dersSu? dersSu.gi : null);
   const it=dersKur(L[i]);
-  dersSu={gi:i, it, pi:0, si:0, yanlis:0, gosterildi:false, faz:S.faz};
+  dersSu={gi:i, it, pi:0, si:0, yanlis:0, gosterildi:false, faz:S.faz, secim:[]};
   cur={ders:true, c:it.kok, inv:0, tries:0, revealed:false, notes:it.parca.flatMap(p=>p.notes),
        onceki:new Set(pressed())};
   clearKeys();
   el.stage.classList.remove('good','bad'); el.fb.textContent=''; el.fb.className='feedback';
   el.chord.classList.remove('idle','pop'); void el.chord.offsetWidth; el.chord.classList.add('pop');
-  el.chord.textContent=it.bas;
+  el.chord.textContent=(S.faz==='kendin' && it.basGizli)? it.basGizli : it.bas;
   el.tr.textContent=it.alt;
   el.degree.style.textTransform='none';
   el.inv.textContent='';
@@ -5147,6 +5415,7 @@ const dersParca=()=> dersSu.it.parca[dersSu.pi];
 function dersRozet(){ try{ return dersDurum().faz==='kendin'? 'Kendin çal' : 'Birlikte çal'; }catch(e){ return 'Ders'; } }
 function dersParcaYaz(){
   const it=dersSu.it, p=dersParca(), bir=dersSu.faz==='birlikte';
+  if(p.alts){ const iz=dersIzinli(p); p.notes=(iz.includes(p.oneri)? p.oneri : iz[0]).notes; }
   clearFx('show'); clearFx('wrong');
   if(p.sira){
     if(bir || dersSu.gosterildi) setFx(p.notes[dersSu.si],'show',true);
@@ -5155,18 +5424,25 @@ function dersParcaYaz(){
     // kendin calarken de gecisin ILK akoru yanar: olculen sey baslangic degil gecis
     const yak= bir || dersSu.gosterildi || (it.gecis && dersSu.pi===0);
     if(yak) p.notes.forEach(n=>setFx(n,'show',true));
-    el.degree.textContent= it.parca.length>1
-      ? (dersSu.pi+1)+'. akor: '+p.ad+(dersSu.pi? (bir? ' — yanan tuşlara geç' : ' — elini kaldırmadan geç') : ' — başlangıç')
+    const pad=(p.gizli && !bir && !dersSu.gosterildi)? '?' : p.ad;
+    el.degree.textContent= p.dy? (bir || dersSu.gosterildi? p.dy.bir : p.dy.ken)
+      : it.parca.length>1
+      ? (dersSu.pi+1)+'. akor: '+pad+(dersSu.pi? (bir? ' — yanan tuşlara geç' : ' — elini kaldırmadan geç') : ' — başlangıç')
       : (bir? 'Yanan tuşlara bas' : 'Tuşlar yanmıyor, kendin bul');
   }
   dersNedenCiz(el.formula,false);
+}
+function dersNedenListe(){
+  const p=dersSu.it.parca[dersSu.pi];
+  const ek= !p? [] : p.nedenF? p.nedenF(dersSu.secim[dersSu.pi-1]) : (p.neden||[]);
+  return dersSu.it.neden.concat(ek);
 }
 function dersNedenCiz(kap,bitti){
   kap.innerHTML='';
   if(!dersSu) return;
   const d=document.createElement('div'); d.className='dersNeden';
   const bir=dersSu.faz==='birlikte';
-  dersSu.it.neden.forEach(x=>{
+  dersNedenListe().forEach(x=>{
     if(x.sonra && !bitti && !bir && !dersSu.gosterildi) return;
     if(x.adimli){
       const r=document.createElement('div'); r.className='dnAdim';
@@ -5184,10 +5460,18 @@ function dersNedenCiz(kap,bitti){
 }
 // Basili tuslar: soru acilmadan once basili kalan ve bu parcaya ait olmayanlar sayilmaz
 function dersBasili(){
-  const p=dersParca(), ak=new Set(p.notes.map(pcOf));
+  const p=dersParca(), ak=p.hepsi || new Set(p.notes.map(pcOf));
   return pressed().filter(n=>!(cur.onceki.has(n) && !ak.has(pcOf(n))));
 }
 function dersKontrol(p,bas){
+  if(p.kontrol==='secenek') return dersAltKontrol(p,bas);
+  if(p.kontrol==='bas'){
+    if(!bas.length) return null;
+    const w=new Set(pcsOf(p.c)), set=new Set(bas.map(pcOf));
+    if([...set].some(x=>!w.has(x))) return false;
+    if(set.size<w.size) return null;
+    return pcOf(bas[0])===p.bpc;
+  }
   const want=p.notes.map(pcOf), wset=new Set(want);
   if(!bas.length) return null;
   const yabanci=bas.some(n=>!wset.has(pcOf(n)));
@@ -5242,11 +5526,12 @@ function dersGoster(yanlistan){
   dersParcaYaz();
 }
 function dersParcaBitti(){
-  const it=dersSu.it;
+  const it=dersSu.it, p0=dersParca();
+  if(!dersSu.secim[dersSu.pi]) dersSu.secim[dersSu.pi]={deg:p0.deg, c:p0.c, notes:p0.notes};
   if(dersSu.pi<it.parca.length-1){
     dersSu.pi++; dersSu.si=0; dersSu.yanlis=0;
     cur.onceki=new Set(pressed());
-    el.fb.className='feedback good'; el.fb.textContent='Güzel. Şimdi '+dersParca().ad+'.';
+    el.fb.className='feedback good'; el.fb.textContent= dersParca().alts? 'Güzel. Şimdi sıradaki akor.' : 'Güzel. Şimdi '+dersParca().ad+'.';
     dersParcaYaz(); return;
   }
   dersBitti();
@@ -5259,13 +5544,15 @@ function dersBitti(){
   el.fb.className='feedback good';
   el.fb.textContent= sayildi && !bir? 'Doğru' : 'Tamam.';
   clearFx('show');
+  el.chord.textContent=dersSu.it.bas;
+  if(dersSu.it.parca.some(p=>p.alts)) dersSu.it.cal=dersSu.it.parca.map((p,i)=>({akor:(dersSu.secim[i]||p).notes}));
   dersNedenCiz(el.formula,true);
   beep(true); popPlus(sayildi? '+1':'✓');
   dersKaydet(sayildi);
   renderActions();
   // Basarinin sesini duysun: gecisi bir kez cal (el kurali kulaga nasil geliyor)
   let wait=bir? 1300 : 1500;
-  if(dersSu.it.gecis && outKind()!=='off'){ wait=Math.max(wait, dersCal(dersSu.it,250)+300); }
+  if((dersSu.it.gecis || dersSu.it.parca.length>1) && outKind()!=='off'){ wait=Math.max(wait, dersCal(dersSu.it,250)+300); }
   setTimeout(()=>{
     if(phase!=='result') return;
     taps.clear();
@@ -6655,6 +6942,11 @@ function yardimIcerik(){
     }
     return o;
   }
+  if(cur.ders && dersSu){
+    dersNedenListe().forEach(x=>A.push(x.adimli? x.adimli.map(y=>y.n!=null? y.n : '('+y.s+')').join(' ') : x.t.trim()));
+    if(dersSu.it.ipucu) A.push(dersSu.it.ipucu);
+    return o;
+  }
   if(cur.cal){
     const c=cal.akorlar.length? cal.akorlar[cal.i%cal.akorlar.length] : null;
     A.push('Arkada dizi kendiliğinden çalar; akorları sen basmıyorsun.');
@@ -7479,14 +7771,14 @@ function recordCourse(ok,ms,err){
 // adim izgarasi acilir (bitirdikce acilma animasyonu). Dallanma YOK -- kullanici
 // hicbir yerde secim yapmaz, yalnizca nerede oldugunu ve neyin gelecegini gorur.
 const YOL_TUR={teknik:'tek', prog:'diz', ear:'kul', scale:'gam', arp:'arp', chord:'ako'};
-const adimTur=x=> x.mod==='cal'? 'çal' : x.cfg.soru==='ders'? ({gam:'gam',ustune:'ako',gecis:'geç'}[x.cfg.ders]||'') : x.cfg.soru? 'arm' : (YOL_TUR[x.cfg.game]||'');
+const adimTur=x=> x.mod==='cal'? 'çal' : x.cfg.soru==='ders'? ({gam:'gam',ustune:'ako',gecis:'geç',yol:'yol',sec:'seç',ezgi:'ezg',cevrim:'çev',son:'son',sus:'süs'}[[].concat(x.cfg.ders)[0]]||'') : x.cfg.soru? 'arm' : (YOL_TUR[x.cfg.game]||'');
 // Sira MUFREDAT bolumleriyle ayni: akor · aile · gorev · gecis · ezgi · iki el ·
 // kulak · V7 · minör · 12 ton · dogaclama
 const YOL_B=[
   {ic:'ico-y2',  c:'#FF7A45'}, {ic:'ico-y5',  c:'#3ED598'}, {ic:'ico-y1', c:'#4CC9F0'},
   {ic:'ico-y3',  c:'#B18CFF'}, {ic:'ico-y6',  c:'#FFD166'}, {ic:'ico-y9', c:'#2DD4BF'},
   {ic:'ico-y4',  c:'#FF6B9D'}, {ic:'ico-y7',  c:'#E879F9'}, {ic:'ico-y13', c:'#F87171'},
-  {ic:'ico-y12', c:'#F59E0B'}, {ic:'ico-y11', c:'#60A5FA'},
+  {ic:'ico-y12', c:'#F59E0B'},
 ];
 // Kaydirilabilir en yakin ata: ana ekranda .bp-ic, cekmecede .sheet-body
 function kaydirKabi(e){
@@ -8607,6 +8899,26 @@ const DEMO_DERS={
   tersYon: ()=>[dersKur({tur:'gecis',key:0,par:['IV','V']},true), dersKur({tur:'gecis',key:0,par:['I','ii']},true)],
   tur1:    ()=>[dersKur({tur:'gecis',key:0,par:['I','vi','IV','V','I']},true)],
   baskaTon:()=>[dersKur({tur:'gecis',key:7,par:['I','IV','V','I']},true), dersKur({tur:'gecis',key:5,par:['I','IV','V','I']},true)],
+  yolDo:    ()=>[dersKur({tur:'yol',key:0,z:['I','IV','V','I'],mod:'gorev'},true)],
+  yolAkraba:()=>[dersKur({tur:'yol',key:0,z:['I','vi','ii','V','I'],mod:'gorev'},true)],
+  secDo:    ()=>[['IV','V'],['IV','ii'],['V','I'],['V','vi']].map(([a,b])=>dersKur({tur:'sec',key:0,a,b},true)),
+  yolSol:   ()=>[7,5].map(k=>dersKur({tur:'yol',key:k,z:['I','IV','V','I'],mod:'gorev'},true)),
+  ezgiDo:   ()=>[dersKur({tur:'ezgi',key:0,ez:0},false)],
+  ezgiIki:  ()=>[dersKur({tur:'ezgi',key:0,ez:0},true)],
+  cevrim:   ()=>[dersKur({tur:'yol',key:0,z:['I','I/1'],mod:'cevrim'},true)],
+  basYuru:  ()=>[dersKur({tur:'yol',key:0,z:['I','V/1','I'],mod:'bas'},true), dersKur({tur:'yol',key:0,z:['I','ii','I/1','IV','V','I'],mod:'bas'},true)],
+  cevrimSol:()=>[7,5].map(k=>dersKur({tur:'yol',key:k,z:['I','V/1','I'],mod:'bas'},true)),
+  sekans:   ()=>[dersKur({tur:'yol',key:0,z:['I','IV','vii°','iii'],mod:'sekans'},true)],
+  sekansTam:()=>[dersKur({tur:'yol',key:0,z:SEK_TAM[0],mod:'sekans'},true)],
+  sekansRe: ()=>[dersKur({tur:'yol',key:0,z:['vi','ii','V','I'],mod:'sekans'},true), dersKur({tur:'yol',key:2,z:['vi','ii','V','I'],mod:'sekans'},true)],
+  k64:      ()=>[dersKur({tur:'yol',key:0,z:['I','IV','I/2','V','I'],mod:'k64'},true)],
+  k64Sol:   ()=>[7,5].map(k=>dersKur({tur:'yol',key:k,z:['IV','I/2','V','I'],mod:'k64'},true)),
+  v7:       ()=>[dersKur({tur:'yol',key:0,z:['I','V7','I'],mod:'yedili'},true)],
+  v7tur:    ()=>[dersKur({tur:'yol',key:0,z:['I','IV','V7','I'],mod:'yedili'},true), dersKur({tur:'yol',key:7,z:['I','IV','V7','I'],mod:'yedili'},true)],
+  sonlar1:  ()=>['tam','yarim'].map(t=>dersKur({tur:'yol',key:0,z:SONLAR[t].z[0],mod:'son',son:t},true)),
+  sonlar2:  ()=>['aldat','amin'].map(t=>dersKur({tur:'yol',key:0,z:SONLAR[t].z[0],mod:'son',son:t},true)),
+  gecisSes: ()=>[dersKur({tur:'sus',key:0,t:'gecis',d:'I',f:[2,3,4]},false)],
+  komsuSes: ()=>[dersKur({tur:'sus',key:0,t:'komsu',d:'I',f:[2,3,2]},false)],
 };
 // Ders demolari: her biri klavyede gosterir ve caldirir.
 function dersDemo(tur){
