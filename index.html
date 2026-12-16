@@ -5212,7 +5212,7 @@ function dersDegerlendir(nn){
       if(dersSu.si>=p.notes.length){ dersParcaBitti(); return; }
       dersParcaYaz(); return;
     }
-    if(bir){ el.fb.className='feedback'; el.fb.textContent='Yanan tuşa bas.'; return; }
+    if(bir) return;
     dersYanlis(); return;
   }
   clearTimeout(dersZam);
@@ -5225,25 +5225,20 @@ function dersDegerlendir(nn){
     dersZam=setTimeout(()=>{
       if(!dersSu || phase!=='asking' || pressed().join(',')!==imza) return;
       if(dersKontrol(dersParca(),dersBasili())!==false) return;
-      if(dersSu.faz==='birlikte'){ el.fb.className='feedback'; el.fb.textContent='Yanan tuşlara bas.'; return; }
+      if(dersSu.faz==='birlikte') return;
       dersYanlis();
     },900);
   }
 }
 function dersYanlis(){
   dersSu.yanlis++; cur.tries++;
-  el.fb.className='feedback bad';
-  if(dersSu.yanlis===1 && !dersSu.gosterildi){
-    el.fb.textContent='Olmadı, bir daha dene. '+(dersSu.it.ipucu || 'Ekrandaki satırlara bak: hangi ses kalıyor, hangisi gidiyor.');
-    return;
-  }
+  if(dersSu.yanlis===1 && !dersSu.gosterildi) return;
   dersGoster(true);
 }
 function dersGoster(yanlistan){
   if(!dersSu) return;
   dersSu.gosterildi=true;
-  el.fb.className='feedback'+(yanlistan?' bad':'');
-  el.fb.textContent='Doğrusu yanıyor, onu bas. Bu soru sayılmayacak, sorun değil.';
+  el.fb.className='feedback'; el.fb.textContent='';
   dersParcaYaz();
 }
 function dersParcaBitti(){
@@ -5262,7 +5257,7 @@ function dersBitti(){
   const bir=dersSu.faz==='birlikte', sayildi= !dersSu.gosterildi;
   el.stage.classList.remove('good','bad'); void el.stage.offsetWidth; el.stage.classList.add('good');
   el.fb.className='feedback good';
-  el.fb.textContent= bir? 'Tamam.' : sayildi? 'Doğru' : 'Tamam — bu sefer sayılmadı, bir sonrakinde kendin bul.';
+  el.fb.textContent= sayildi && !bir? 'Doğru' : 'Tamam.';
   clearFx('show');
   dersNedenCiz(el.formula,true);
   beep(true); popPlus(sayildi? '+1':'✓');
@@ -8567,7 +8562,7 @@ function showCard(kind,data){
     el.scMark.hidden=false; el.scMark.className='mark gold'; el.scMark.textContent='✓';
     el.scKick.textContent=st_.tr;
     el.scTitle.textContent='Şimdi kendin çal';
-    el.scGoal.textContent='Artık tuşlar yanmayacak. Takılırsan önce ipucu veririm, yine olmazsa doğrusunu gösteririm. Süre yok; yanlışlar ilerlemeni geri götürmez.';
+    el.scGoal.textContent='Artık tuşlar yanmayacak. Takılırsan tuşlar yanar. Süre yok.';
     el.scMeta.textContent='Bu adımı bitirmek için '+st_.pass.n+' doğru.';
     btn('Başla','primary lg',()=>{ hideCard(); nextCard(); });
   }
