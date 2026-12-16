@@ -412,6 +412,14 @@ body.gitar #eslikLnk{display:none}
 body.gitar .araclar{display:none}
 /* govde durum sinifi: eleman sinifiyla ayni ad OLMAZ (galis dersi) */
 body.eslikac #hud{display:none!important}
+/* Ders adimlari: neden satirlari (kisa, sorunun altinda) */
+.dersNeden{display:grid;gap:5px;justify-items:center;margin:calc(8px * var(--k,1)) auto 0;max-width:760px;
+  font-size:calc(.92rem * var(--k,1));color:var(--ink2);text-align:center;line-height:1.35}
+.dnAdim{display:flex;align-items:center;gap:4px;flex-wrap:wrap;justify-content:center}
+.dnAdim .n{padding:2px 7px;border-radius:7px;background:var(--surf2);border:1px solid var(--line2);color:var(--ink);font-weight:700}
+.dnAdim .n.siyah{background:#1b2233;color:#fff;border-color:var(--accent)}
+.dnAdim .s{font-size:.78em;color:var(--accent);font-weight:800}
+.formula:has(.dersNeden){height:auto;margin-bottom:6px}
 /* Bulma yolu (ogretim adimlarinda sahnede) */
 .bulYol{display:grid;gap:4px;justify-items:center;margin:calc(10px * var(--k,1)) auto 0;
   font-size:calc(.92rem * var(--k,1));color:var(--ink2)}
@@ -2572,16 +2580,64 @@ const DERSLER=[
         'Hız önemli değil. Önemli olan notalar arasındaki aralığın EŞİT olması.',
         'Uygulama o eşitsizliği milisaniye olarak ölçer — ekranda “düzgünlük” yazar.'],
    demo:null},
-  {k:'sembol1', adim:'a1', bas:'Akor sembolü nasıl okunur',
-   sat:['Büyük harf köktür: C = Do. Tek başına yazılıyorsa MAJÖRdür.',
-        'Kökün yanındaki küçük m minör demek: Cm = Do minör. 7 ise dörtlü akor: C7.',
-        '# bir tuş yukarı, ♭ bir tuş aşağı. F# ile G♭ aynı tuştur, yazımı farklıdır.'],
+  // ---- 0. Ton ve akorları ----
+  {k:'ton1', adim:'t1', bas:'Ton ne demek',
+   sat:['Bir şarkı 12 tuşun hepsini kullanmaz; çoğunlukla yedi tanesini seçer. Bu yedi sese o şarkının TONU denir.',
+        'Do majör tonu beyaz tuşlardır: Do Re Mi Fa Sol La Si. Siyah tuş yok.',
+        'Neden önemli: akorları da bu yedi sesten kuracağız. Dinle: yedi ses, Do’dan Do’ya.'],
+   demo:'gamDo'},
+  {k:'kalip1', adim:'t2', bas:'Her majör ton aynı adımlarla yürür',
+   sat:['Do majörde seslerin arasını tuş olarak say (siyahlar dahil): 2-2-1-2-2-2-1. Mi-Fa ve Si-Do arasında siyah tuş yok, o yüzden orada 1.',
+        'Başka bir sesten aynı adımları atarsan o sesin majör tonu çıkar. Sol’dan başla: Mi’den 2 tuş sonra Fa değil Fa#’a düşersin.',
+        'Fa’dan başlayınca La’dan 1 tuş sonra Si değil Si♭ gelir. Siyah tuşlar ezber değil, adımlardan çıkıyor.'],
+   demo:'gamSol'},
+  {k:'ustune1', adim:'t3', bas:'Akor tonun seslerinden kurulur',
+   sat:['Bir sesten başla, tonun içinde bir ses atla, sonrakini al, bir daha atla: Do · (Re) · Mi · (Fa) · Sol = Do-Mi-Sol.',
+        'Aynısını Re’den yap: Re · Fa · La. Tonun her sesinin üstüne böyle bir akor kurulur, toplam yedi akor.',
+        'Neden: şarkının akorları da tonun yedi sesini kullanır. Bu yüzden bir tonda hep bu yedi akor karşına çıkar. Dinle.'],
+   demo:'ustune'},
+  {k:'majmin1', adim:'t3', bas:'Majör mü minör mü, kendiliğinden çıkar',
+   sat:['Majör akor: kökten orta sese 4 tuş (Do-Mi). Minör akor: 3 tuş (Re-Fa). Bütün fark bu.',
+        'Tonun içinden atlayarak kurunca bazı akorlar kendiliğinden majör, bazıları minör çıkar. Seçen sen değilsin, ton.',
+        'Si’nin üstündeki Si-Re-Fa ikisi de değil: iki aralığı da 3 tuş. Buna eksik akor denir, şimdilik az kullanacağız.'],
    demo:null},
-  {k:'majmin1', adim:'a1', bas:'Majör ile minör arasında tek nota var',
-   sat:['Majör akor: kök · 4 tuş yukarı · 3 tuş daha (siyahlar dahil). Do–Mi–Sol.',
-        'Minörde ortadaki ses BİR TUŞ aşağı iner: Do–Mi♭–Sol.',
-        'Bütün fark bu. Üst ve alt ses aynı kalır.'],
+  {k:'sembol1', adim:'t4', bas:'Akor sembolü nasıl okunur',
+   sat:['Büyük harf köktür: C = Do, G = Sol. Tek başına yazılıyorsa MAJÖRdür.',
+        'Yanındaki küçük m minör demek: Am = La minör. ° ya da dim eksik demek: B° = Si eksik.',
+        '# bir tuş yukarı, ♭ bir tuş aşağı: F# = Fa diyez, B♭ = Si bemol.'],
    demo:null},
+
+  // ---- 1. Elin yerinden kalkmadan ----
+  {k:'ortakIki', adim:'g1', bas:'Akor değiştirirken el neden zıplamamalı',
+   sat:['Kitaptaki ilk kural: iki akorun ortak sesi varsa o ses yerinde kalır, diğerleri en yakın tuşa gider.',
+        'Neden: kulak kalan sesi kesintisiz bir çizgi gibi duyar, geçiş akıcı olur. El yerinden kalkmadığı için de hızlanırsın.',
+        'Kökleri 3 tuş uzak akorların İKİ sesi ortaktır: Do-Mi-Sol → Do-Mi-La. Yalnızca Sol, La’ya kayar. Dinle.'],
+   demo:'ortakIki'},
+  {k:'ortakBir', adim:'g2', bas:'Bir ortak ses',
+   sat:['Kökleri 5 tuş uzak akorların BİR sesi ortaktır: Do-Mi-Sol ile Fa-La-Do’da Do.',
+        'Do yerinde kalır, Mi bir tuş Fa’ya, Sol iki tuş La’ya çıkar. Sonuç Do-Fa-La: yine Fa majör, sesler yalnızca başka sırada.',
+        'Do → Sol’da da öyle: Sol kalır, Do bir tuş Si’ye, Mi iki tuş Re’ye iner: Si-Re-Sol. Dinle.'],
+   demo:'ortakBir'},
+  {k:'solEl1', adim:'g3', bas:'Sol el kökü basar',
+   sat:['Kitap akorları dört sesle yazar: altta bas, üstte üç ses. Piyanoda bas sol elde, üç ses sağ elde.',
+        'Sol el her zaman akorun adındaki notayı basar: Fa akorunda Fa. Bu yüzden sağ el Do-Fa-La çalsa da akor Fa olarak duyulur.',
+        'Sağ el önceki kuralla yerinde kalır; yalnızca sol el yer değiştirir. Dinle.'],
+   demo:'solEl'},
+  {k:'tersYon', adim:'g4', bas:'Ortak ses yoksa: eller ters yöne',
+   sat:['Fa-La-Do ile Sol-Si-Re’nin ortak sesi yok; kökleri yan yana.',
+        'Kural: sol el yukarı çıkıyorsa sağ el aşağı, en yakın seslere iner: Fa-La-Do → Re-Sol-Si.',
+        'Neden: iki el aynı yöne kayarsa bütün sesler paralel kayar, kulağa boş ve kaba gelir. Ters yön bunu önler. Dinle.'],
+   demo:'tersYon'},
+  {k:'tur1', adim:'g5', bas:'Hepsi bir arada',
+   sat:['Bir cümlede her geçişe ayrı bakarsın: iki ortak ses mi, bir mi, hiç mi?',
+        'Do → La minör → Fa → Sol → Do = iki ortak, iki ortak, ortak yok, bir ortak.',
+        'Ekranda her geçişin altında hangi sesin kaldığı ve hangisinin kaç tuş gittiği yazar. Dinle.'],
+   demo:'tur1'},
+  {k:'baskaTon1', adim:'g6', bas:'Başka tonda aynı kurallar',
+   sat:['Kurallar tondan bağımsızdır, tuş sayıları değişmez.',
+        'Sol majörde Sol → Do → Re → Sol, Fa majörde Fa → Si♭ → Do → Fa.',
+        'Önce tonun akorunu bul (atlayarak), sonra el kuralını uygula.'],
+   demo:'baskaTon'},
 
   // ---- Ev, hazırlık, gerilim ----
   {k:'ev1', adim:'p0', bas:'Her şarkının bir evi var',
@@ -2623,17 +2679,7 @@ const DERSLER=[
    demo:null},
 
   // ---- Geçiş ----
-  {k:'cev1', adim:'d1', bas:'Çevrim ne demek',
-   sat:['Do majör = Do·Mi·Sol. Aynı üç ses, en altta Mi olursa yine Do majördür.',
-        'Buna çevrim denir: aynı akor, farklı en alt nota.',
-        'İşe yarar, çünkü elini klavyede gezdirmeden akor değiştirebilirsin.'],
-   demo:null},
-  {k:'ortak1', adim:'d2', bas:'El yerinde kalır',
-   sat:['İki akorun ortak sesi varsa o tuştan parmağını kaldırma.',
-        'Diğer sesler en yakın tuşa kayar: Do (Do·Mi·Sol) → Fa (Do·Fa·La). Do yerinde, Mi bir tuş, Sol iki tuş.',
-        'Ekranda “en altta” yazan nota hangi çevrimi çalacağını söyler.'],
-   demo:'ortak'},
-  {k:'gizle1', adim:'d6', bas:'Artık akorun adı yazmıyor',
+  {k:'gizle1', adim:'f3', bas:'Artık akorun adı yazmıyor',
    sat:['Ekranda yalnızca görev ve ton var: “Hazırlık · Sol majörde”.',
         'Yolu uygula: gerilim evin en üst sesi, hazırlık evden 5 tuş yukarı, akraba 3 tuş aşağı.',
         'Müzisyen de böyle düşünür: “şimdi hazırlığa gidiyorum”. Ton değişse bile cümle aynı kalır.'],
@@ -2733,11 +2779,15 @@ function seansMix(){
 }
 // Bakim ne calistirir: en son GECILEN akor ya da dizi adimi.
 // Henuz hicbiri gecilmediyse alti karisik ucluyu (kullanici bunlari zaten biliyor).
-function bakimCfg(){
+function bakimAdim(){
   for(let i=Math.min(store.mf.lvl,MUFREDAT.length)-1;i>=0;i--){
     const x=MUFREDAT[i];
-    if(x.mod!=='cal' && (x.cfg.game==='chord'||x.cfg.game==='prog')) return x.cfg;
+    if(x.mod!=='cal' && (x.cfg.game==='chord'||x.cfg.game==='prog')) return x;
   }
+  return null;
+}
+function bakimCfg(){
+  { const x=bakimAdim(); if(x) return x.cfg; }
   return {game:'chord', ids:['M0','m2','m4','M5','M7','m9'], pace:'free'};
 }
 function bakimAd(){
@@ -2762,6 +2812,7 @@ function birimSn(k){
   if(k==='isin') return BIRIM_SN.teknik;
   if(k==='bakim') return BIRIM_SN[bakimCfg().game]||5;
   const st=mfStep();
+  if(st.cfg.soru==='ders') return 14;
   return st.mod==='cal'? BIRIM_SN.cal : (BIRIM_SN[st.cfg.game]||5);
 }
 // Gorunen birim TUR'dur, soru degil. Bir tur = adimin gecme olcutunun penceresi
@@ -2773,6 +2824,7 @@ function turBoyu(k){
   if(k==='bakim')return 20;                      // 20 soruluk tekrar turu
   const st=mfStep();
   if(st.mod==='cal') return 1;
+  if(st.cfg.soru==='ders') return st.pass.birlikte+st.pass.n;
   return Math.max(3, st.pass.n|0);               // adimin kendi olcut penceresi
 }
 function seansPlani(){
@@ -2979,16 +3031,50 @@ const UC=['I','IV','V'];
 // Icerideki DEG anahtarlari ('I','IV'...) yalnizca kodda kalir.
 // Muzik terimleri: ev = tonik, hazirlik = subdominant, gerilim = dominant.
 const MUFREDAT=[
-  // ---------- 1. Akor kelimeleri (3) ----------
-  {k:'a1', bol:'Akor kelimeleri', tr:'Altısı karışık',
-   ne:'Do · Rem · Mim · Fa · Sol · Lam. Bildiğin akorlar, ısınmak için.',
-   cfg:{game:'chord',ids:['M0','m2','m4','M5','M7','m9'],pace:'free'}, pass:{n:30,acc:0.90,ms:3200}},
-  {k:'a2', tr:'Beyaz tuş majör ve minörleri',
-   ne:'Yedi beyaz kökün hepsinde majör ve minör. Siyah tuşlar akorun içinde çıkmaya başlıyor.',
-   cfg:{game:'chord',quals:['maj','min'],roots:WHITE,pace:'free'}, pass:{n:36,acc:0.88,ms:3200}},
-  {k:'a3', tr:'Yirmi dört üçlü',
-   ne:'On iki kökte majör ve minör. Bundan sonra her ton aynı kolaylıkta.',
-   cfg:{game:'chord',quals:['maj','min'],roots:ALL12,pace:'free'}, pass:{n:48,acc:0.85,ms:3200}},
+  // ---------- 0. Ton ve akorları (kitabin on bilgisi) ----------
+  // Ders adimlari: soru:'ders'. pass.birlikte = tuslar yanarken kac gorev, pass.n = kendin kac dogru.
+  {k:'t1', bol:'Ton ve akorları', tr:'Do majörün yedi sesi',
+   ne:'Bir şarkının kullandığı yedi ses. Önce tuşlar yanarken birlikte, sonra kendin çalarsın.',
+   kaz:'Do majörün yedi sesini yukarı ve aşağı çalabiliyorsun.',
+   cfg:{game:'chord',soru:'ders',ders:'gam',tonlar:[0],pace:'free'}, pass:{birlikte:2,n:4}},
+  {k:'t2', tr:'Sol ve Fa majörün yedi sesi',
+   ne:'Aynı adımlarla başka sesten başlarsın. Siyah tuşların nereden geldiğini görürsün.',
+   kaz:'Bir majör tonu adımlarından kurabiliyorsun: Sol majörde Fa#, Fa majörde Si♭ neden var biliyorsun.',
+   cfg:{game:'chord',soru:'ders',ders:'gam',tonlar:[7,5],pace:'free'}, pass:{birlikte:2,n:6}},
+  {k:'t3', tr:'Her sesin üstüne bir akor',
+   ne:'Tonun seslerinden birer atlayarak akor kurarsın. Do majörün yedi akoru böyle çıkar.',
+   kaz:'Do majörün yedi akorunu kendin kurabiliyorsun: üç majör, üç minör, bir eksik.',
+   cfg:{game:'chord',soru:'ders',ders:'ustune',tonlar:[0],pace:'free'}, pass:{birlikte:3,n:7}},
+  {k:'t4', tr:'Sol ve Fa majörün akorları',
+   ne:'Aynı yöntem başka tonda. Siyah tuşlar akorların içine kendiliğinden girer.',
+   kaz:'Hangi tonda olursan ol, bir sesin üstüne o tonun akorunu kurabiliyorsun.',
+   cfg:{game:'chord',soru:'ders',ders:'ustune',tonlar:[7,5],pace:'free'}, pass:{birlikte:2,n:10}},
+
+  // ---------- 1. Elin yerinden kalkmadan (kitap 2. bolum: baglanti formulleri) ----------
+  {k:'g1', bol:'Elin yerinden kalkmadan', tr:'İki ortak ses',
+   ne:'Kökleri 3 tuş uzak iki akor: iki ses yerinde kalır, tek parmak oynar.',
+   kaz:'Do → La minör gibi geçişlerde tek parmağı oynatarak akor değiştirebiliyorsun.',
+   cfg:{game:'chord',soru:'ders',ders:'gecis',par:['iki'],tonlar:[0],pace:'free'}, pass:{birlikte:3,n:8}},
+  {k:'g2', tr:'Bir ortak ses',
+   ne:'Kökleri 5 tuş uzak iki akor: ortak ses kalır, diğer ikisi en yakın tuşa kayar.',
+   kaz:'Do → Fa, Do → Sol gibi geçişlerde ortak sesi tutup kalan iki sesi en yakına kaydırabiliyorsun.',
+   cfg:{game:'chord',soru:'ders',ders:'gecis',par:['bir'],tonlar:[0],pace:'free'}, pass:{birlikte:3,n:8}},
+  {k:'g3', tr:'Sol el kökü basar',
+   ne:'Sol el akorun adındaki notayı basar, sağ el aynı kuralla yerinde kalır.',
+   kaz:'Sol el kökte, sağ el yerinde: iki elle akor değiştirebiliyorsun.',
+   cfg:{game:'chord',soru:'ders',ders:'gecis',par:['iki','bir'],tonlar:[0],ikiEl:true,pace:'free'}, pass:{birlikte:2,n:8}},
+  {k:'g4', tr:'Ortak ses yoksa: eller ters yöne',
+   ne:'Fa → Sol gibi yan yana akorlar. Sol el yukarı çıkarken sağ el aşağı iner.',
+   kaz:'Ortak sesi olmayan akorlar arasında sağ eli sol elin tersine götürebiliyorsun.',
+   cfg:{game:'chord',soru:'ders',ders:'gecis',par:['yok'],tonlar:[0],ikiEl:true,pace:'free'}, pass:{birlikte:3,n:8}},
+  {k:'g5', tr:'Bir cümle boyunca',
+   ne:'Dört beş akorluk cümleler. Her geçişte hangi kuralın geçerli olduğuna bakarsın.',
+   kaz:'Bütün el kurallarını bir cümle boyunca uygulayabiliyorsun.',
+   cfg:{game:'chord',soru:'ders',ders:'gecis',par:['zincir'],tonlar:[0],ikiEl:true,pace:'free'}, pass:{birlikte:2,n:5}},
+  {k:'g6', tr:'Sol ve Fa majörde',
+   ne:'Aynı kurallar başka tonda. Tuş sayıları değişmez.',
+   kaz:'El kurallarını başka tonlarda da uygulayabiliyorsun.',
+   cfg:{game:'chord',soru:'ders',ders:'gecis',par:['iki','bir','yok','zincir'],tonlar:[7,5],ikiEl:true,pace:'free'}, pass:{birlikte:2,n:10}},
 
   // ---------- 2. Ev, hazırlık, gerilim (4) ----------
   {k:'p0', bol:'Ev, hazırlık, gerilim', tr:'Şarkının evini kulakla bul',
@@ -3020,26 +3106,6 @@ const MUFREDAT=[
   {k:'q4', tr:'Aynı işi gören akorlar',
    ne:'"Ev akoru" sorulunca ev de evin akrabası da doğrudur. Hazırlık için de öyle.',
    cfg:{game:'chord',soru:'gorev',tonlar:T6,pace:'free'}, pass:{n:30,acc:0.85,ms:4000}},
-
-  // ---------- 4. Geçiş (6) ----------
-  {k:'d1', bol:'Geçiş: el yerinde kalır', tr:'Çevrimleri tanı',
-   ne:'Aynı akor, en altta başka nota. Elini oynatmadan akor değiştirmenin aracı.',
-   cfg:{game:'chord',ids:['M0','m2','m4','M5','M7','m9'],pace:'free',invOn:true}, pass:{n:30,acc:0.85,ms:4200}},
-  {k:'d2', tr:'Evden çık, eve dön',
-   ne:'Ev → hazırlık → ev, sonra ev → gerilim → ev. Ortak sesi bırakma, diğerlerini en yakın tuşa kaydır; ekran en alttaki notayı söyler.',
-   cfg:{game:'prog',progs:['iv_i','v_i'],tonlar:T1,pace:'free',smooth:true}, pass:{n:30,acc:0.85,ms:4000}},
-  {k:'d3', tr:'Tam tur: ev → hazırlık → gerilim → ev',
-   ne:'Klasik müziğin temel cümlesi, üç tonda.',
-   cfg:{game:'prog',progs:['tam'],tonlar:T3,pace:'free',smooth:true}, pass:{n:32,acc:0.85,ms:3800}},
-  {k:'d4', tr:'Akrabalı dört akor',
-   ne:'Ev → evin akrabası → hazırlık → gerilim. Yüzlerce şarkı bu dört akordur.',
-   cfg:{game:'prog',progs:['fifties','pop'],tonlar:T3,pace:'free',smooth:true}, pass:{n:32,acc:0.85,ms:3800}},
-  {k:'d5', tr:'Hazırlığın akrabasıyla tur',
-   ne:'Ev → hazırlığın akrabası → gerilim → ev. Hazırlık yerine akrabası; geçiş daha akıcı.',
-   cfg:{game:'prog',progs:['iivi'],tonlar:T3,pace:'free',smooth:true}, pass:{n:32,acc:0.85,ms:3800}},
-  {k:'d6', tr:'Diziler, yalnızca görev adıyla',
-   ne:'Akorun adı yazmaz: "Hazırlık · Sol majörde". Akoru kendin bul, en yakın çevrimle bas. Altı tonda.',
-   cfg:{game:'prog',progs:['tam','fifties','iivi'],tonlar:T6,pace:'free',smooth:true,gizle:true}, pass:{n:40,acc:0.82,ms:4500}},
 
   // ---------- 5. Sağ elde ezgi (5) ----------
   {k:'e0', bol:'Sağ elde ezgi', tr:'Tonun sesleri',
@@ -3140,6 +3206,8 @@ const MUFREDAT=[
    mod:'cal', cfg:{game:'chord',dongu:['tam','fifties','iivi','cember','uzun'],tonlar:ALL12,sesler:'ton',pace:'free'}, pass:{n:4,acc:0.75,oran:85,ses:50}},
 ];
 const BOLUM_HEDEF={
+  'Ton ve akorları':'Bir tonun yedi sesini ve yedi akorunu kendin kurarsın.',
+  'Elin yerinden kalkmadan':'Akordan akora elini kaldırmadan, iki elle geçersin.',
   'Akor kelimeleri':'Majör ve minör üçlüleri düşünmeden basarsın.',
   'Ev, hazırlık, gerilim':'Hangi tonda olursan ol, ev, hazırlık ve gerilim akorlarını bulursun.',
   'Akraba minörler':'Bir tonun altı akorunu bilirsin: üç majör ve akrabaları.',
@@ -3247,7 +3315,7 @@ if(!store.ear)    store.ear   ={lvl:0,recent:[],active:false};
 if(!store.mf)     store.mf    ={lvl:0,recent:[],active:true};   // egitim merdiveni
 // 2026-11-09 mufredat armoni uzerine yeniden yazildi; eski adim numaralari baska
 // adimlari gosterir. Bir kerelik sifirlama (yarim oturum da atilir).
-if(![3,4,5].includes(store.mfSurum)){ store.mf={lvl:0,recent:[],active:true}; store.mfSurum=5; store.seans=null; store.yolSon=null; }
+if(![3,4,5,6].includes(store.mfSurum)){ store.mf={lvl:0,recent:[],active:true}; store.mfSurum=6; store.seans=null; store.yolSon=null; }
 // 2026-11-11: 2. ve 3. bolum (ton ailesi, gorev) gorev adlari + sira ile yeniden kuruldu,
 // gam adimi 5. bolume tasindi. Surum 3 adim numaralari yeni yerlerine esleniyor.
 if(store.mfSurum===3){
@@ -3261,6 +3329,9 @@ if(store.mfSurum===4){
   const L=store.mf.lvl;
   store.mf={lvl: L<=3? L : L+1, recent:[], active:true}; store.mfSurum=5; store.seans=null; store.yolSon=null;
 }
+// 2026-12-16: mufredat "Temel Armoni" kitabinin sirasina gore yeniden kuruluyor (once ogret,
+// sonra sina). Eski adimlar yeni adimlara denk dusmuyor: egitim bastan.
+if(store.mfSurum===5){ store.mf={lvl:0,recent:[],active:true}; store.mfSurum=6; store.seans=null; store.yolSon=null; }
 if(!store.eg)     store.eg    ={lvl:0,recent:[],active:false};  // EGZERSIZ (teknik) merdiveni
 if(!store.daily)  store.daily={d:'',n:0,hit:false};
 if(!store.goal)   store.goal=60;
@@ -3609,11 +3680,11 @@ function syncSettings(){
   // degil, kullanici ısınmada oldugunu anlamiyor.
   const _blk=(typeof seans!=='undefined' && seans && seans.aktif && seans.plan && seans.plan[seans.i])
     ? BLOK[seans.plan[seans.i].k].ad+' '+(seans.i+1)+'/'+seans.plan.length+' · '
-    : (tekrarAdim!=null? 'Tekrar · '+(tekrarAdim+1)+'. adım · ' : '');
+    : (tekrarAdim!=null? ((typeof store!=='undefined' && store.mf && tekrarAdim===store.mf.lvl)? '' : 'Tekrar · ')+(tekrarAdim+1)+'. adım · ' : '');
   el.stage.classList.toggle('uzunad', isTeknik());
   el.stage.classList.toggle('suresiz', !timed());
   el.stage.classList.toggle('gorevad', (!isProg() && !!cfgH.soru) || (isProg() && !!cfgH.gizle));
-  el.badge.textContent= _blk+(isTeknik()? 'Teknik' : isArp()? 'Arpej' : isEar()? ('Kulak'+(el.earReveal.checked? ' · cevap açık':'')) : isComp()? 'Akor ritmi' : isScale()? 'Gam modu' : isProg()? (cfgH.ikiEl? 'Dizi · iki el' : 'Dizi modu') : cfgH.soru==='gorev'? 'Görev' : cfgH.soru==='bitir'? 'Kulakla bul' : cfgH.soru? 'Akoru bul' : 'Akor modu')+
+  el.badge.textContent= _blk+(isTeknik()? 'Teknik' : isArp()? 'Arpej' : isEar()? ('Kulak'+(el.earReveal.checked? ' · cevap açık':'')) : isComp()? 'Akor ritmi' : isScale()? 'Gam modu' : isProg()? (cfgH.ikiEl? 'Dizi · iki el' : 'Dizi modu') : cfgH.soru==='gorev'? 'Görev' : cfgH.soru==='bitir'? 'Kulakla bul' : cfgH.soru==='ders'? dersRozet() : cfgH.soru? 'Akoru bul' : 'Akor modu')+
     (el.metOn.checked? ' · '+el.bpm.value+' bpm' : timed()? ' · süreli':' · süresiz');
   st.theme=el.theme.value; st.snd=el.snd.checked; st.trNames=el.trNames.checked;
   st.out=el.out.value; st.prevMs=+el.prevMs.value; st.sndAnswer=el.sndAnswer.checked;
@@ -3675,8 +3746,10 @@ function applyKbFocus(){
       const v=cur.notes || voicing(cur.c, cur.inv||0);
       lo=Math.min(lo,Math.min.apply(null,v)); hi=Math.max(hi,Math.max.apply(null,v));
     }
-    lo-=3; hi+=3;
-    if(hi-lo<24){ const m=(lo+hi)/2; lo=Math.round(m-12); hi=Math.round(m+12); }
+    // derste iki el ve gam da gorunsun: kenarlara daha genis pay
+    const _pay=(cur&&cur.ders)? 5:3, _en=(cur&&cur.ders)? 31:24;
+    lo-=_pay; hi+=_pay;
+    if(hi-lo<_en){ const m=(lo+hi)/2; lo=Math.round(m-_en/2); hi=Math.round(m+_en/2); }
     lo=Math.max(FIRST,lo); hi=Math.min(LAST,hi);
     while(lo>FIRST && !WHITE.includes(lo%12)) lo--;   // beyaz tusta basla/bit, kenar duzgun dursun
     while(hi<LAST  && !WHITE.includes(hi%12)) hi++;
@@ -4543,6 +4616,7 @@ function renderLive(){
     r.textContent = phase!=='asking' ? 'Piyanonda bir tuşa bas — burada yanacak.'
       : (cur && cur.tek) ? 'Yanan tuşa bas; sıradaki kendiliğinden yanar.'
       : (cur && cur.scale) ? 'Gamı kökten başlayıp bir oktav yukarı çal.'
+      : (cur && cur.ders && dersSu) ? (dersParca().sira? 'Notaları sırayla çal.' : dersParca().notes.length>3? 'Sol el bası, sağ el üç sesi basar.' : 'Akorun seslerine bas.')
       : (cur && cur.c) ? 'Akorun '+noteCountTR(cur.c)+' notasına bas.'
       : 'Piyanonda bir tuşa bas — burada yanacak.';
     return;
@@ -4668,6 +4742,7 @@ function renderFormula(reveal){
   const f=el.formula;
   f.innerHTML='';
   // akor ritminde bloklarda zaten nota adlari var; satir sahneyi tasiriyor
+  if(cur && cur.ders){ dersNedenCiz(f,reveal||phase==='result'); return; }
   if(cur && cur.bitir && cur.secenek){ bitirSecCiz(f,reveal); return; }
   if(cur && cur.harm && cfgH.sira){ yolCiz(f); return; }   // ogretim adimlarinda BULMA YOLU gorunur (ezber yok)
   if(!cur || !cur.c || isComp() || !el.formulaOn.checked) return;
@@ -4896,6 +4971,361 @@ function bitirDene(c,btn){
   player.at(800,()=>{ voicing(c,0).forEach(n=>setFx(n,'show',true)); player.chord(null,1300,undefined,true,v[1]); });
   player.at(2200,()=>{ previewing=false; if(btn) btn.classList.remove('calan'); renderActions(); });
 }
+// ================= DERS ADIMLARI (Temel Armoni kitabinin sirasi) =================
+// Kullanici (2026-12-16): "bilen birine sinav yapiyor gibiydin. Once bilgi ver, sonra
+// sina. Sure istemiyorum. Her seyin nedenini kisa ve oz anlatip goster."
+// Her adim: Anlat (ders karti) -> Birlikte cal (tuslar yanar, yanlis yok) -> Kendin cal
+// (tuslar yanmaz; yanlista once ipucu, sonra dogrusu yanar). Ilerleme BIRIKIR, yanlis
+// geri gotrmez. Sure ve sayac yok.
+const GAM_IV=[0,2,4,5,7,9,11,12];
+// Bir gorev = bir ya da birkac PARCA. Parca: {notes:[midi], sira:bool, kontrol:'kume'|'sekil', ad}
+//  sira  : sesler tek tek, sirayla (gam). Oktav serbest.
+//  kume  : akorun sesleri, sira ve oktav serbest (akor kurma).
+//  sekil : seslerin ALTTAN USTE sirasi da tutmali (el yerinde kalir -- cevrim onemli).
+var dersYerel=null, dersSu=null, dersZam=0;
+const dersAdim=()=>{ if(tekrarAdim!=null) return MUFREDAT[tekrarAdim];
+  if(seansBlokAnahtari()==='bakim'){ const b=bakimAdim(); if(b) return b; }
+  return mfStep(); };
+// Ilerleme nerede tutulur: bulundugun adimda calisiyorsan kayitta, degilse (tekrar, bakim) yerel.
+function dersDurum(){
+  const st_=dersAdim();
+  if(lad==='mf' && store.mf.active && st_===mfStep()){
+    if(store.mf.dk!==st_.k || !store.mf.dfaz){ store.mf.dk=st_.k; store.mf.dfaz='birlikte'; store.mf.dsay=0; }
+    return {kayit:true, get faz(){return store.mf.dfaz;}, set faz(v){store.mf.dfaz=v;},
+            get say(){return store.mf.dsay||0;}, set say(v){store.mf.dsay=v;}};
+  }
+  if(!dersYerel || dersYerel.k!==st_.k){
+    const bakim= seansBlokAnahtari()==='bakim';
+    dersYerel={k:st_.k, faz: bakim? 'kendin':'birlikte', say:0, kayit:false};
+  }
+  return dersYerel;
+}
+const dersNe=pc=>pcName(((pc%12)+12)%12);
+// Tonun gami, ses adlari tona gore (Fa majörde Si♭, Sol majörde Fa#)
+function dersGam(key){
+  const base=tonikNota(key)>66? tonikNota(key)-12 : tonikNota(key);
+  return {base, notes:GAM_IV.map(v=>base+v), ad:scaleSpell(SCALE.ion,key)};
+}
+// Gamin bir sesinin ustune atlayarak akor: 1-3-5 (tonun icinden)
+function dersUstune(key,d){
+  const g=dersGam(key), n=[];
+  for(let j=0;j<3;j++){ const i=d+2*j; n.push(g.base+GAM_IV[i%7]+12*Math.floor(i/7)); }
+  const pcs=n.map(pcOf), r=pcs[0], u=((pcs[1]-r)+12)%12, b=((pcs[2]-r)+12)%12;
+  const q= u===4? 'maj' : b===6? 'dim' : 'min';
+  return {notes:n, c:byId[QUAL[q].idp+r], q, gad:g.ad};
+}
+// Ortak ses yoksa (kokler yan yana): sag el sol elin TERSINE, en yakin akor seslerine
+function dersTers(a,c,yon){
+  const pcs=pcsOf(c), out=[];
+  a.forEach(x=>{ let y=x-yon; for(let k=0;k<12;k++,y-=yon){ if(pcs.includes(pcOf(y))) break; } out.push(y); });
+  const s=[...out].sort((p,q)=>p-q);
+  return new Set(s.map(pcOf)).size===pcs.length? s : voiceLead(a,c);
+}
+const kokYakin=(a,b)=>{ const d=((b.root-a.root)%12+12)%12; return d===1||d===2? 1 : d===11||d===10? -1 : 0; };
+// Dizi icin el kurallariyla sesleme: ortak ses varsa voiceLead tutar; yoksa ters yon
+function dersZincir(cs,inv){
+  const out=[];
+  cs.forEach((c,i)=>{
+    if(!i){ let v=voicing(c,inv||0); while(v[0]>66) v=v.map(x=>x-12); out.push(v); return; }
+    const y=kokYakin(cs[i-1],c);
+    out.push(y? dersTers(out[i-1],c,y) : voiceLead(out[i-1],c));
+  });
+  return out;
+}
+// Bir gecisin "neden"i: hangi ses kaldi, hangisi kac tus gitti
+function dersEsle(a,b){
+  const x=[...a].sort((p,q)=>p-q), y=[...b].sort((p,q)=>p-q);
+  return x.map((n,i)=>({from:n, to:y[i], d:y[i]-n}));
+}
+function dersHareket(a,b){
+  const kalan=[], giden=[];
+  dersEsle(a,b).forEach(x=>{ if(x.d===0) kalan.push(dersNe(x.to));
+    else giden.push(dersNe(x.from)+' → '+dersNe(x.to)+' ('+Math.abs(x.d)+' tuş '+(x.d>0?'yukarı':'aşağı')+')'); });
+  return {kalan, giden};
+}
+const PAR={iki:[['I','vi'],['vi','I'],['I','iii'],['iii','I'],['IV','ii'],['ii','IV'],['vi','IV'],['IV','vi']],
+  bir:[['I','IV'],['IV','I'],['I','V'],['V','I'],['ii','V'],['vi','ii'],['iii','vi']],
+  yok:[['IV','V'],['I','ii']]};
+const ZINCIR=[['I','vi','IV','V','I'],['I','IV','V','I'],['I','ii','V','I'],['I','vi','ii','V','I'],['I','IV','ii','V','I']];
+const KURAL_AD={iki:'iki ortak ses', bir:'bir ortak ses', yok:'ortak ses yok'};
+function parTuru(a,b){
+  const ort=pcsOf(a).filter(p=>pcsOf(b).includes(p)).length;
+  return ort>=2? 'iki' : ort===1? 'bir' : 'yok';
+}
+// Adimin gorev listesi (her biri bir kez torbadan cekilir)
+function dersGorevleri(cfg){
+  const T=(cfg.tonlar&&cfg.tonlar.length)? cfg.tonlar : [0], out=[];
+  if(cfg.ders==='gam') T.forEach(k=>['yukari','asagi'].forEach(y=>out.push({tur:'gam',key:k,yon:y})));
+  else if(cfg.ders==='ustune') T.forEach(k=>{ for(let d=0;d<7;d++) out.push({tur:'ustune',key:k,d}); });
+  else if(cfg.ders==='gecis'){
+    const turler=cfg.par||['iki'];
+    T.forEach(k=>turler.forEach(t=>(t==='zincir'? ZINCIR : PAR[t]).forEach(p=>{
+      if(t==='yok') [0,1,2].forEach(inv=>out.push({tur:'gecis',key:k,par:p,inv}));
+      else out.push({tur:'gecis',key:k,par:p,zincir:t==='zincir'}); })));
+  }
+  return out;
+}
+function dersKur(g,iki){
+  const ikiEl= iki!==undefined? iki : !!cfgH.ikiEl, ton=tonAd(g.key,false)+'de';
+  if(g.tur==='gam'){
+    const G=dersGam(g.key);
+    let n=G.notes.slice(), ad=G.ad.slice();
+    if(g.yon==='asagi'){ n.reverse(); ad.reverse(); }
+    const neden=[{t:'Adımlar: 2-2-1-2-2-2-1 tuş (siyahlar dahil)', yalniz:true}];
+    const sat={adimli:[], sonra:true};
+    G.ad.forEach((a,i)=>{ sat.adimli.push({n:a, siyah:[1,3,6,8,10].includes(pcOf(G.notes[i]))});
+      if(i<7) sat.adimli.push({s:GAM_IV[i+1]-GAM_IV[i]}); });
+    neden.push(sat);
+    const siyah=G.notes.slice(0,7).map((x,i)=>[x,i]).filter(([x])=>[1,3,6,8,10].includes(pcOf(x)));
+    if(!siyah.length) neden.push({t:'Hepsi beyaz tuş: Mi-Fa ve Si-Do arasında siyah tuş olmadığı için adım orada 1.', sonra:true});
+    else siyah.forEach(([x,i])=>neden.push({t:G.ad[i]+' siyah tuş, çünkü '+G.ad[i-1]+'’dan sonra '+(GAM_IV[i]-GAM_IV[i-1])+' tuş oraya düşüyor.', sonra:true}));
+    return {bas:G.ad[0]+' majör: yedi ses', alt:(g.yon==='yukari'? 'aşağıdan yukarı' : 'yukarıdan aşağı')+', '+ad[0]+'’dan '+ad[7]+'’ya',
+      parca:[{notes:n, sira:true, ad:'gam'}], neden, ipucu:'Adımlar: 2-2-1-2-2-2-1 tuş (siyahlar dahil).',
+      cal:[{sira:n}], kok:byId.M0};
+  }
+  if(g.tur==='ustune'){
+    const U=dersUstune(g.key,g.d), ga=U.gad;
+    const atla=[0,1,2,3,4].map(j=>{ const a=ga[(g.d+j)%7]; return j%2? '('+a+')' : a; }).join(' · ');
+    const isim=chordSpell(U.c).join('-')+' = '+(trOn()? U.c.tr : U.c.sym)+'  ('+U.c.sym+')';
+    const ara=((pcOf(U.notes[1])-pcOf(U.notes[0]))+12)%12;
+    const neden=[{t:'Yöntem: tonun içinde başla, bir ses atla, al, bir ses atla, al.', yalniz:true},
+      {t:'Tonun seslerinden birer atla: '+atla, sonra:true},
+      {t:isim, sonra:true},
+      {t: U.q==='dim'? 'Kökten orta sese 3 tuş, üst sese de 3 tuş: ne majör ne minör, buna eksik akor denir.'
+                     : 'Kökten orta sese '+ara+' tuş → '+(U.q==='maj'? 'majör.' : 'minör.'), sonra:true}];
+    return {bas:ga[g.d]+'’nin üstüne akor kur', alt:ton, parca:[{notes:U.notes, kontrol:'kume', ad:'akor'}],
+      neden, ipucu:'İpucu: '+ga[g.d]+'’dan başla, tonun içinde bir ses atla, sonrakini al, bir daha atla.',
+      cal:[{akor:U.notes}], kok:U.c};
+  }
+  // gecis
+  const cs=g.par.map(d=>degChord(d,g.key).c);
+  const v=dersZincir(cs,g.inv);
+  const parca=cs.map((c,i)=>{
+    const notes= ikiEl? [basNota(c.root)-12*(basNota(c.root)>=v[i][0]-2?1:0), ...v[i]] : v[i];
+    return {notes, kontrol:'sekil', ad:c.sym, c};
+  });
+  const neden=[];
+  for(let i=1;i<cs.length;i++){
+    const t=parTuru(cs[i-1],cs[i]), h=dersHareket(v[i-1],v[i]);
+    const yon=kokYakin(cs[i-1],cs[i])>0?'yukarı':'aşağı', ters=yon==='yukarı'?'aşağı':'yukarı';
+    const kural= t==='iki'? 'iki ses yerinde kalır, tek parmak en yakın tuşa gider'
+      : t==='bir'? 'ortak ses yerinde kalır, diğer ikisi en yakın tuşa gider'
+      : (ikiEl? 'sol el '+yon+', sağ el ters yöne ('+ters+'), en yakın seslere' : 'üç ses birlikte '+ters+', en yakın seslere');
+    neden.push({t:cs[i-1].sym+' → '+cs[i].sym+' ('+KURAL_AD[t]+'): '+kural, yalniz:true});
+    let s='';
+    if(h.kalan.length) s+=h.kalan.join(' ve ')+' yerinde kalır'+(h.giden.length?', ':'');
+    s+=h.giden.join(', ');
+    neden.push({t:'  '+s, sonra:true});
+  }
+  return {bas:cs.map(c=>c.sym).join(' → '), alt:ton+(g.zincir? '' : ' · '+KURAL_AD[parTuru(cs[0],cs[1])]),
+    parca, neden, ipucu:null, cal:parca.map(p=>({akor:p.notes})), kok:cs[0], gecis:true};
+}
+function nextDers(){
+  clearTimeout(dersZam);
+  const st_=dersAdim(), L=dersGorevleri(st_.cfg);
+  if(!L.length){ stop(); return; }
+  const S=dersDurum();
+  const i=torbaCek('ders_'+st_.k, L.map((_,j)=>j), dersSu? dersSu.gi : null);
+  const it=dersKur(L[i]);
+  dersSu={gi:i, it, pi:0, si:0, yanlis:0, gosterildi:false, faz:S.faz};
+  cur={ders:true, c:it.kok, inv:0, tries:0, revealed:false, notes:it.parca.flatMap(p=>p.notes),
+       onceki:new Set(pressed())};
+  clearKeys();
+  el.stage.classList.remove('good','bad'); el.fb.textContent=''; el.fb.className='feedback';
+  el.chord.classList.remove('idle','pop'); void el.chord.offsetWidth; el.chord.classList.add('pop');
+  el.chord.textContent=it.bas;
+  el.tr.textContent=it.alt;
+  el.degree.style.textTransform='none';
+  el.inv.textContent='';
+  el.timer.classList.add('off'); el.ring.classList.add('off');
+  el.badge.textContent=el.badge.textContent.replace(/Birlikte çal|Kendin çal|Ders/, dersRozet());
+  phase='asking'; t0=performance.now();
+  dersParcaYaz();
+  renderActions(); renderLive(); applyKbFocus(); fitStageSoon();
+}
+const dersParca=()=> dersSu.it.parca[dersSu.pi];
+function dersRozet(){ try{ return dersDurum().faz==='kendin'? 'Kendin çal' : 'Birlikte çal'; }catch(e){ return 'Ders'; } }
+function dersParcaYaz(){
+  const it=dersSu.it, p=dersParca(), bir=dersSu.faz==='birlikte';
+  clearFx('show'); clearFx('wrong');
+  if(p.sira){
+    if(bir || dersSu.gosterildi) setFx(p.notes[dersSu.si],'show',true);
+    el.degree.textContent= bir? 'Yanan tuşa bas, sıradaki yanar' : 'Sırayla çal: '+(dersSu.si)+' / '+p.notes.length;
+  }else{
+    // kendin calarken de gecisin ILK akoru yanar: olculen sey baslangic degil gecis
+    const yak= bir || dersSu.gosterildi || (it.gecis && dersSu.pi===0);
+    if(yak) p.notes.forEach(n=>setFx(n,'show',true));
+    el.degree.textContent= it.parca.length>1
+      ? (dersSu.pi+1)+'. akor: '+p.ad+(dersSu.pi? (bir? ' — yanan tuşlara geç' : ' — elini kaldırmadan geç') : ' — başlangıç')
+      : (bir? 'Yanan tuşlara bas' : 'Tuşlar yanmıyor, kendin bul');
+  }
+  dersNedenCiz(el.formula,false);
+}
+function dersNedenCiz(kap,bitti){
+  kap.innerHTML='';
+  if(!dersSu) return;
+  const d=document.createElement('div'); d.className='dersNeden';
+  const bir=dersSu.faz==='birlikte';
+  dersSu.it.neden.forEach(x=>{
+    if(x.sonra && !bitti && !bir && !dersSu.gosterildi) return;
+    if(x.adimli){
+      const r=document.createElement('div'); r.className='dnAdim';
+      x.adimli.forEach(y=>{
+        const s=document.createElement('span');
+        if(y.n!=null){ s.className='n'+(y.siyah?' siyah':''); s.textContent=y.n; }
+        else { s.className='s'; s.textContent=String(y.s); }
+        r.appendChild(s);
+      });
+      d.appendChild(r); return;
+    }
+    const p=document.createElement('div'); p.textContent=x.t; d.appendChild(p);
+  });
+  kap.appendChild(d);
+}
+// Basili tuslar: soru acilmadan once basili kalan ve bu parcaya ait olmayanlar sayilmaz
+function dersBasili(){
+  const p=dersParca(), ak=new Set(p.notes.map(pcOf));
+  return pressed().filter(n=>!(cur.onceki.has(n) && !ak.has(pcOf(n))));
+}
+function dersKontrol(p,bas){
+  const want=p.notes.map(pcOf), wset=new Set(want);
+  if(!bas.length) return null;
+  const yabanci=bas.some(n=>!wset.has(pcOf(n)));
+  if(p.kontrol==='kume'){
+    const set=new Set(bas.map(pcOf));
+    if(yabanci) return false;
+    return set.size===wset.size? true : null;
+  }
+  if(bas.length<want.length) return yabanci? false : null;
+  if(bas.length>want.length) return false;
+  return bas.every((n,i)=>pcOf(n)===want[i]) ? true : false;
+}
+function dersDegerlendir(nn){
+  if(!dersSu) return;
+  const p=dersParca(), bir=dersSu.faz==='birlikte';
+  if(p.sira){
+    if(nn==null) return;
+    const bek=p.notes[dersSu.si];
+    if(pcOf(nn)===pcOf(bek)){
+      dersSu.si++; dersSu.yanlis=0;
+      el.fb.textContent=''; el.fb.className='feedback';
+      if(dersSu.si>=p.notes.length){ dersParcaBitti(); return; }
+      dersParcaYaz(); return;
+    }
+    if(bir){ el.fb.className='feedback'; el.fb.textContent='Yanan tuşa bas.'; return; }
+    dersYanlis(); return;
+  }
+  clearTimeout(dersZam);
+  const r=dersKontrol(p,dersBasili());
+  if(r===true){ el.fb.textContent=''; dersParcaBitti(); return; }
+  if(r===false){
+    // Gecis sirasinda parmaklar tek tek kalkar: ara durum yanlis sayilmasin. Bir sure
+    // ayni yanlis durumda kalirsa ancak o zaman soyle.
+    const imza=pressed().join(',');
+    dersZam=setTimeout(()=>{
+      if(!dersSu || phase!=='asking' || pressed().join(',')!==imza) return;
+      if(dersKontrol(dersParca(),dersBasili())!==false) return;
+      if(dersSu.faz==='birlikte'){ el.fb.className='feedback'; el.fb.textContent='Yanan tuşlara bas.'; return; }
+      dersYanlis();
+    },900);
+  }
+}
+function dersYanlis(){
+  dersSu.yanlis++; cur.tries++;
+  el.fb.className='feedback bad';
+  if(dersSu.yanlis===1 && !dersSu.gosterildi){
+    el.fb.textContent='Olmadı, bir daha dene. '+(dersSu.it.ipucu || 'Ekrandaki satırlara bak: hangi ses kalıyor, hangisi gidiyor.');
+    return;
+  }
+  dersGoster(true);
+}
+function dersGoster(yanlistan){
+  if(!dersSu) return;
+  dersSu.gosterildi=true;
+  el.fb.className='feedback'+(yanlistan?' bad':'');
+  el.fb.textContent='Doğrusu yanıyor, onu bas. Bu soru sayılmayacak, sorun değil.';
+  dersParcaYaz();
+}
+function dersParcaBitti(){
+  const it=dersSu.it;
+  if(dersSu.pi<it.parca.length-1){
+    dersSu.pi++; dersSu.si=0; dersSu.yanlis=0;
+    cur.onceki=new Set(pressed());
+    el.fb.className='feedback good'; el.fb.textContent='Güzel. Şimdi '+dersParca().ad+'.';
+    dersParcaYaz(); return;
+  }
+  dersBitti();
+}
+function dersBitti(){
+  clearTimeout(dersZam);
+  phase='result';
+  const bir=dersSu.faz==='birlikte', sayildi= !dersSu.gosterildi;
+  el.stage.classList.remove('good','bad'); void el.stage.offsetWidth; el.stage.classList.add('good');
+  el.fb.className='feedback good';
+  el.fb.textContent= bir? 'Tamam.' : sayildi? 'Doğru' : 'Tamam — bu sefer sayılmadı, bir sonrakinde kendin bul.';
+  clearFx('show');
+  dersNedenCiz(el.formula,true);
+  beep(true); popPlus(sayildi? '+1':'✓');
+  dersKaydet(sayildi);
+  renderActions();
+  // Basarinin sesini duysun: gecisi bir kez cal (el kurali kulaga nasil geliyor)
+  let wait=bir? 1300 : 1500;
+  if(dersSu.it.gecis && outKind()!=='off'){ wait=Math.max(wait, dersCal(dersSu.it,250)+300); }
+  setTimeout(()=>{
+    if(phase!=='result') return;
+    taps.clear();
+    if(cardQ.length){ const c=cardQ.shift(); showCard(c.kind,c.data); return; }
+    if(seans && seans.aktif && blokDoldu()){ seansSonrakiBlok(); return; }
+    next();
+  }, wait);
+}
+// Gorevi cal (Dinle dugmesi ve basaridan sonra). Bitis suresini dondurur.
+function dersCal(it,gec){
+  if(outKind()==='off') return 0;
+  player.clear(); previewing=true;
+  let t=gec||60;
+  it.cal.forEach(x=>{
+    if(x.sira){ x.sira.forEach(n=>{ player.at(t,()=>{ clearFx('show'); setFx(n,'show',true); player.chord(null,300,undefined,true,[n]); }); t+=330; }); }
+    else { const n=x.akor; player.at(t,()=>{ clearFx('show'); n.forEach(y=>setFx(y,'show',true)); player.chord(null,800,undefined,true,n); }); t+=900; }
+  });
+  player.at(t+80,()=>{ previewing=false; clearFx('show'); if(phase==='asking' && dersSu) dersParcaYaz(); });
+  return t+80;
+}
+function dersKaydet(ok){
+  bumpDaily();
+  const st_=dersAdim(), S=dersDurum();
+  const sid='dr_'+st_.k, s=store.stats[sid]||(store.stats[sid]={n:0,ok:0,ms:0,okt:0});
+  s.n++; if(ok) s.ok++;
+  if(seans && seans.aktif){ const b=blokKaydi(seans.plan[seans.i].k); b.n++; if(ok) b.ok++; seansIs(); }
+  if(S.faz==='birlikte'){
+    S.say++;
+    if(S.say>=st_.pass.birlikte){ S.faz='kendin'; S.say=0; cardQ.push({kind:'dersKendin'}); }
+  }else if(ok){
+    S.say++;
+    if(S.say>=st_.pass.n){
+      if(S.kayit){
+        store.mf.lvl++; store.mf.recent=[]; store.mf.dfaz='birlikte'; store.mf.dsay=0;
+        const bitti=courseDone(), sonraki= bitti? null : mfStep();
+        cardQ.push({kind:'dersBitti', data:{ad:st_.tr, kaz:st_.kaz, sonraki: sonraki? sonraki.tr:null, sonrakiNe: sonraki? sonraki.ne:''}});
+        if(bitti) cardQ.push({kind:'finished'});
+        adimDegisti=true;
+      }else{
+        S.say=0;
+        cardQ.push({kind:'dersBitti', data:{ad:st_.tr, kaz:st_.kaz, tekrar:true}});
+      }
+    }
+  }
+  save(); try{ renderCourse(); }catch(e){}
+}
+// Alt satir: hangi asamadasin, kac tane kaldi
+function dersOlcu(){
+  if(!cur || !cur.ders) return '';
+  const st_=dersAdim(), S=dersDurum();
+  return S.faz==='birlikte'
+    ? 'Birlikte çal: tuşlar yanıyor, yanlış diye bir şey yok · '+S.say+' / '+st_.pass.birlikte
+    : 'Kendin çal: süre yok, yanlış geri götürmez · doğru '+S.say+' / '+st_.pass.n;
+}
+
 function nextHarm(){
   const minor=!!cfgH.minor, tonlar=(cfgH.tonlar&&cfgH.tonlar.length)? cfgH.tonlar : [0];
   // Ton her soruda degisirse aile kafada kurulamaz: ayni tonda birkac soru sor.
@@ -5023,6 +5453,7 @@ function next(){
   if(isArp()){ nextArp(); return; }
   if(isScale()){ nextScale(); return; }
   el.degree.style.textTransform='';
+  if(cfgH.soru==='ders'){ nextDers(); return; }
   if(!isProg() && cfgH.soru){ nextHarm(); return; }
   let c, deg=null, ham=null;
   if(isProg()){
@@ -5599,6 +6030,7 @@ function finish(ok,ms,msg,err,sidOver){
 }
 function stop(){
   tekrarAdim=null;
+  clearTimeout(dersZam); dersSu=null;
   if(typeof eslik!=='undefined' && eslik && eslik.on){ eslik.on=false; eslik.dinle=false; clearTimeout(eslik.zam); el.hud.hidden=false; document.body.classList.remove('eslikac');
     const _es=document.getElementById('eslikSec'); if(_es){ _es.hidden=true; _es.innerHTML=''; } el.inv.textContent=''; }
   if(cal.on) calDur();
@@ -5633,6 +6065,19 @@ function renderActions(){
   hideHome();
   const btn=(txt,cls,fn)=>{const b=document.createElement('button'); b.textContent=txt; b.className='btn '+cls; b.onclick=fn; a.appendChild(b); return b;};
   if(cur && cur.eslik){ eslikAksiyon(btn); return; }
+  if(cur && cur.ders){
+    const _bir=dersSu && dersSu.faz==='birlikte';
+    if(phase==='asking' && outKind()!=='off') btn('Dinle','',()=>{ if(dersSu) dersCal(dersSu.it); });
+    if(phase==='asking' && !_bir && dersSu && !dersSu.gosterildi) btn('Göster','',()=>dersGoster(false));
+    btn('Durdur','ghost',stop);
+    const _sk=seansBlokAnahtari();
+    if(_sk==='adim') btn('Adımı geç ›','ghost',seansAdimGec).disabled= store.mf.lvl>=MUFREDAT.length-1;
+    else if(_sk) btn('Bölümü geç ›','ghost',()=>seansSonrakiBlok());
+    else if(tekrarAdim!=null) btn('Adımı geç ›','ghost',tekrarGec).disabled= tekrarAdim>=MUFREDAT.length-1;
+    el.hint.textContent=dersOlcu();
+    { const _yp=document.getElementById('yardimPanel'); if(_yp && !_yp.hidden) yardimYaz(); }
+    return;
+  }
   {
     if(phase==='asking' && cur && cur.ear && outKind()!=='off'){
       btn('Tekrar dinle','primary',()=>playEar(true));
@@ -5710,6 +6155,7 @@ function evaluate(nn){
   if(cur && cur.eslik){ if(phase==='asking' && !previewing){ if(nn!=null) eslikNota(nn); else if(!eslik.dinle) eslikSolEl(true); } return; }
   if(phase!=='asking' || previewing) return;   // calarken piyano yankisi sonucu bozmasin
   if(!cur) return;                              // giris sayimi sirasinda henuz soru yok
+  if(cur.ders){ dersDegerlendir(nn); return; }
   if(isBeat()){ if(nn!=null) rhythmHit(); return; }   // perde onemsiz: her tus bir vurus
   if(isComp()){ if(nn!=null) compHit(nn); return; }   // akor ritmi: hangi ses, ne zaman
   if(cur && cur.cal){ if(nn!=null) calBasis(nn); return; }
@@ -6161,6 +6607,7 @@ function tekrarGec(){
 // Adimi gecmek icin ne lazim, su an neredesin: ekranda hep gorunsun
 function olcutYazi(){ try{ return olcutYazi_(); }catch(e){ return ''; } }   // yuklemede lad TDZ'de olabilir
 function olcutYazi_(){
+  if(cur && cur.ders) return dersOlcu();
   if(lad!=='mf' || !store.mf.active || courseDone()) return '';
   const st_=courseStep(); if(!st_ || st_.mod==='cal' || st_.pass.err!=null) return '';
   const r=store.mf.recent, ok=r.filter(x=>x.ok).length, gerek=Math.ceil(st_.pass.n*st_.pass.acc);
@@ -6823,6 +7270,11 @@ function blokBaslat(){
 // Blok suresi doldu mu (soru aralarinda bakilir)
 function blokDoldu(){
   if(!seans) return false;
+  // Ders adimi yarida kesilmez: birlikte/kendin asamasi suruyorsa blok bitmez (emniyet tavani haric)
+  try{ const st_=mfStep();
+    if(seans.plan[seans.i].k==='adim' && st_.cfg.soru==='ders' && store.mf.dk===st_.k
+       && (store.mf.dfaz==='kendin' || (store.mf.dsay||0)>0) && gunKaydi().sn<SEANS_TAVAN_SN) return false;
+  }catch(e){}
   if(seansYapilan()>=seansHedef()) return true;
   // emniyet tavani: gun 45 dakikayi gecerse is bitmemis olsa da kapat
   return gunKaydi().sn>=SEANS_TAVAN_SN;
@@ -7032,12 +7484,12 @@ function recordCourse(ok,ms,err){
 // adim izgarasi acilir (bitirdikce acilma animasyonu). Dallanma YOK -- kullanici
 // hicbir yerde secim yapmaz, yalnizca nerede oldugunu ve neyin gelecegini gorur.
 const YOL_TUR={teknik:'tek', prog:'diz', ear:'kul', scale:'gam', arp:'arp', chord:'ako'};
-const adimTur=x=> x.mod==='cal'? 'çal' : x.cfg.soru? 'arm' : (YOL_TUR[x.cfg.game]||'');
+const adimTur=x=> x.mod==='cal'? 'çal' : x.cfg.soru==='ders'? ({gam:'gam',ustune:'ako',gecis:'geç'}[x.cfg.ders]||'') : x.cfg.soru? 'arm' : (YOL_TUR[x.cfg.game]||'');
 // Sira MUFREDAT bolumleriyle ayni: akor · aile · gorev · gecis · ezgi · iki el ·
 // kulak · V7 · minör · 12 ton · dogaclama
 const YOL_B=[
-  {ic:'ico-y2',  c:'#FF7A45'}, {ic:'ico-y1',  c:'#4CC9F0'}, {ic:'ico-y3', c:'#B18CFF'},
-  {ic:'ico-y5',  c:'#3ED598'}, {ic:'ico-y6',  c:'#FFD166'}, {ic:'ico-y9', c:'#2DD4BF'},
+  {ic:'ico-y2',  c:'#FF7A45'}, {ic:'ico-y5',  c:'#3ED598'}, {ic:'ico-y1', c:'#4CC9F0'},
+  {ic:'ico-y3',  c:'#B18CFF'}, {ic:'ico-y6',  c:'#FFD166'}, {ic:'ico-y9', c:'#2DD4BF'},
   {ic:'ico-y4',  c:'#FF6B9D'}, {ic:'ico-y7',  c:'#E879F9'}, {ic:'ico-y13', c:'#F87171'},
   {ic:'ico-y12', c:'#F59E0B'}, {ic:'ico-y11', c:'#60A5FA'},
 ];
@@ -7289,7 +7741,7 @@ function renderCourse(){
     const nm=document.createElement('div'); nm.className='nm'; nm.textContent=st_.tr;
     const go=document.createElement('div'); go.className='goal'; go.textContent=st_.goal||'';
     const crit=document.createElement('div'); crit.className='crit';
-    crit.textContent='Geçmek için: son '+st_.pass.n+' soruda %'+Math.round(st_.pass.acc*100)+' doğruluk'+
+    crit.textContent= st_.cfg.soru==='ders'? 'Geçmek için: önce birlikte '+st_.pass.birlikte+', sonra kendin '+st_.pass.n+' doğru' : 'Geçmek için: son '+st_.pass.n+' soruda %'+Math.round(st_.pass.acc*100)+' doğruluk'+
       (st_.pass.err!=null? ' ve ortalama sapma '+st_.pass.err+' ms altı'
        : st_.cfg.pace!=='free'? ' ve ortalama '+(st_.pass.ms/1000).toFixed(1).replace('.',',')+' sn altı':'');
     const bar=document.createElement('div'); bar.className='bar';
@@ -8088,7 +8540,8 @@ function showCard(kind,data){
     el.scGoal.textContent=st_.ne||st_.goal||'';
     // Teknikte olculen sey zamanlama sapmasi degil ARALIK DUZGUNLUGU; cal adiminda ikisi de degil.
     const tekA= st_.cfg.game==='teknik';
-    el.scMeta.textContent= st_.mod==='cal'
+    el.scMeta.textContent= st_.cfg.soru==='ders'? 'Önce tuşlar yanarken birlikte, sonra kendin: '+st_.pass.n+' doğru. Süre yok.'
+      : st_.mod==='cal'
       ? 'Sayılması için: en az '+st_.pass.ses+' ses ve %'+st_.pass.oran+' uyum, '+st_.pass.n+' oturum.'
       : 'Geçme ölçütü: son '+st_.pass.n+(tekA? ' turda %' : ' soruda %')+Math.round(st_.pass.acc*100)+
         (st_.pass.err!=null? (tekA? ', düzgünlük < ±'+st_.pass.err+' ms' : ', sapma < '+st_.pass.err+' ms')
@@ -8105,6 +8558,26 @@ function showCard(kind,data){
       : 'Programın sonuna geldin.';
     el.scMeta.textContent= ladSt().lvl+' / '+ladArr().length+' adım bitti'+
       (seans&&seans.aktif? '  ·  bu bölümde '+seansTurNo()+' / '+seans.plan[seans.i].tur+' tur' : '');
+    btn('Devam','primary lg',()=>{ hideCard(); nextCard(); });
+    if(seans && seans.aktif)
+      btn('Bugünlük yeter','ghost',()=>{ cardQ=[]; hideCard(); seansIptal(); showHome(); });
+  }
+  else if(kind==='dersKendin'){
+    const st_=dersAdim();
+    el.scMark.hidden=false; el.scMark.className='mark gold'; el.scMark.textContent='✓';
+    el.scKick.textContent=st_.tr;
+    el.scTitle.textContent='Şimdi kendin çal';
+    el.scGoal.textContent='Artık tuşlar yanmayacak. Takılırsan önce ipucu veririm, yine olmazsa doğrusunu gösteririm. Süre yok; yanlışlar ilerlemeni geri götürmez.';
+    el.scMeta.textContent='Bu adımı bitirmek için '+st_.pass.n+' doğru.';
+    btn('Başla','primary lg',()=>{ hideCard(); nextCard(); });
+  }
+  else if(kind==='dersBitti'){
+    el.scMark.hidden=false; el.scMark.className='mark gold'; el.scMark.textContent='✓';
+    el.scKick.textContent= data.tekrar? 'Tekrar tamam' : 'Adım '+store.mf.lvl+' tamam';
+    el.scTitle.textContent=data.ad;
+    const kz='<b>Artık yapabildiğin:</b> '+(data.kaz||'');
+    el.scGoal.innerHTML= kz+(data.sonraki? '<br><br>Sıradaki: <b>'+data.sonraki+'</b>'+(data.sonrakiNe? '<br><span class="ince">'+data.sonrakiNe+'</span>':'') : '');
+    el.scMeta.textContent= data.tekrar? '' : store.mf.lvl+' / '+MUFREDAT.length+' adım bitti';
     btn('Devam','primary lg',()=>{ hideCard(); nextCard(); });
     if(seans && seans.aktif)
       btn('Bugünlük yeter','ghost',()=>{ cardQ=[]; hideCard(); seansIptal(); showHome(); });
@@ -8129,10 +8602,33 @@ function showCard(kind,data){
   }
   renderActions();
 }
+const DEMO_DERS={
+  gamDo:   ()=>[dersKur({tur:'gam',key:0,yon:'yukari'},false)],
+  gamSol:  ()=>[dersKur({tur:'gam',key:7,yon:'yukari'},false), dersKur({tur:'gam',key:5,yon:'yukari'},false)],
+  ustune:  ()=>[0,1,2,3,4,5,6].map(d=>dersKur({tur:'ustune',key:0,d},false)),
+  ortakIki:()=>[dersKur({tur:'gecis',key:0,par:['I','vi','I']},false)],
+  ortakBir:()=>[dersKur({tur:'gecis',key:0,par:['I','IV','I','V','I']},false)],
+  solEl:   ()=>[dersKur({tur:'gecis',key:0,par:['I','vi','IV','I']},true)],
+  tersYon: ()=>[dersKur({tur:'gecis',key:0,par:['IV','V']},true), dersKur({tur:'gecis',key:0,par:['I','ii']},true)],
+  tur1:    ()=>[dersKur({tur:'gecis',key:0,par:['I','vi','IV','V','I']},true)],
+  baskaTon:()=>[dersKur({tur:'gecis',key:7,par:['I','IV','V','I']},true), dersKur({tur:'gecis',key:5,par:['I','IV','V','I']},true)],
+};
 // Ders demolari: her biri klavyede gosterir ve caldirir.
 function dersDemo(tur){
   if(!tur) return;
   player.clear(); clearFx('show'); previewing=true;
+  if(DEMO_DERS[tur]){
+    let t=80;
+    DEMO_DERS[tur]().forEach(it=>{
+      it.cal.forEach(x=>{
+        if(x.sira){ x.sira.forEach(n=>{ player.at(t,()=>{ clearFx('show'); setFx(n,'show',true); player.chord(null,300,undefined,true,[n]); }); t+=330; }); }
+        else { const n=x.akor; player.at(t,()=>{ clearFx('show'); n.forEach(y=>setFx(y,'show',true)); player.chord(null,800,undefined,true,n); }); t+=900; }
+      });
+      t+=500;
+    });
+    player.at(t,()=>{ previewing=false; clearFx('show'); });
+    return;
+  }
   const C=byId.M0, nn=voicing(C,0);                 // Do majör: Do-Mi-Sol
   const gam=[60,62,64,65,67,69,71,72];
   const yak=x=>setFx(x,'show',true);
