@@ -2802,8 +2802,9 @@ function seansMix(){
   // Bakim her gun vardir: gecilen malzeme araliklarla tekrarlanmazsa unutulur.
   // (Teknik adimlari mufredattan cikti, artik EGZERSIZ merdiveninde ve her gun
   //  isinma blogunda calisiliyor.)
-  if(st.mod==='cal')         return {isin:4,  bakim:4, adim:22}; // cal = adimin kendisi
-  return {isin:4, adim:17, bakim:4, cal:5};
+  // 2026-12-16: isinma (parmak egzersizi) egitimden cikti, ana ekranin Egzersiz sekmesinde ayri calisilir.
+  if(st.mod==='cal')         return {bakim:4, adim:22}; // cal = adimin kendisi
+  return {adim:17, bakim:4, cal:5};
 }
 // Bakim ne calistirir: en son GECILEN akor ya da dizi adimi.
 // Henuz hicbiri gecilmediyse alti karisik ucluyu (kullanici bunlari zaten biliyor).
@@ -3361,6 +3362,7 @@ if(!store.goal)   store.goal=60;
 if(!store.dk)     store.dk=30;                  // gunluk hedef DAKIKA
 if(!store.log)    store.log={};                 // gun -> {sn, blok:{k:{n,ok,sn}}, tam}
 if(!store.seans)  store.seans=null;             // yarim kalan oturum
+if(store.seans && store.seans.plan && store.seans.plan.some(p=>p.k==='isin')) store.seans=null;  // isinma artik oturumda yok
 if(!store.gorulen) store.gorulen=[];            // gosterilmis ders kartlari
 function save(){try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}}
 
@@ -3570,6 +3572,7 @@ function adimDevam(){
     if(seans && seans.aktif && seans.plan[seans.i] && seans.plan[seans.i].k==='adim'){ blokBaslat(); return; }
     if(tekrarAdim!=null){ adimTekrar(store.mf.lvl); return; }
   }
+  if(egModu){ egModu=false; egBasla(); return; }
   start();
 }
 function adimTekrar(i){
@@ -3703,6 +3706,7 @@ function syncSettings(){
   // degil, kullanici ısınmada oldugunu anlamiyor.
   const _blk=(typeof seans!=='undefined' && seans && seans.aktif && seans.plan && seans.plan[seans.i])
     ? BLOK[seans.plan[seans.i].k].ad+' '+(seans.i+1)+'/'+seans.plan.length+' · '
+    : (typeof egModu!=='undefined' && egModu)? 'Egzersiz '+((typeof store!=='undefined'&&store.eg? store.eg.lvl:0)+1)+'. adım · '
     : (tekrarAdim!=null? ((typeof store!=='undefined' && store.mf && tekrarAdim===store.mf.lvl)? '' : 'Tekrar · ')+(tekrarAdim+1)+'. adım · ' : '');
   el.stage.classList.toggle('uzunad', isTeknik());
   el.stage.classList.toggle('suresiz', !timed());
@@ -6313,7 +6317,7 @@ function finish(ok,ms,msg,err,sidOver){
   }, wait);
 }
 function stop(){
-  tekrarAdim=null;
+  tekrarAdim=null; egModu=false;
   clearTimeout(dersZam); dersSu=null;
   if(typeof eslik!=='undefined' && eslik && eslik.on){ eslik.on=false; eslik.dinle=false; clearTimeout(eslik.zam); el.hud.hidden=false; document.body.classList.remove('eslikac');
     const _es=document.getElementById('eslikSec'); if(_es){ _es.hidden=true; _es.innerHTML=''; } el.inv.textContent=''; }
@@ -7764,7 +7768,7 @@ function recordCourse(ok,ms,err){
       sonrakiNe: sonrakiSt? (sonrakiSt.ne||'') : ''}});
     if(bitti) cardQ.push({kind:'finished'});
     else applyCfg(courseStep().cfg);        // ayri 'intro' karti yok
-    if(lad==='mf') adimDegisti=true;
+    if(lad==='mf' || egModu) adimDegisti=true;
   }
   save(); renderCourse(); renderRhy(); renderComp(); renderEar();
 }
@@ -9138,7 +9142,7 @@ function nextCard(){
     else adimDevam();                           // bitmediyse devam (adim gecildiyse YENI adim)
     return;
   }
-  if(tekrarAdim!=null){ adimDevam(); return; }
+  if(tekrarAdim!=null || egModu){ adimDevam(); return; }
   hideCard();
   if(store.course.active && !courseDone()) start(); else stop();
 }
@@ -10657,8 +10661,20 @@ function gtrYolCiz(ustEl, bodyEl){
 // Piyano EGZERSIZ haritasi: Basla YOK -- bu merdiven her gun ISINMA blogunda
 // kendiliginden ilerler, ayrica baslatilmaz.
 function egYolCiz(ustEl, bodyEl){
-  basitYolCiz(ustEl, bodyEl, EGZERSIZ, store.eg, egBolumler(), null, null,
-    'Bu merdiven her gün ısınma bloğunda kendiliğinden ilerler.');
+  basitYolCiz(ustEl, bodyEl, EGZERSIZ, store.eg, egBolumler(), egBasla, null, null);
+}
+// Egzersiz merdivenini tek basina calistir (egitimden ve gunluk oturumdan ayri)
+let egModu=false;
+function egBasla(){
+  if(seans) seans.aktif=false;                    // yarim egitim oturumu store.seans'ta durur
+  stop(); hideCard();
+  egModu=true; lad='eg'; store.eg.active=true; store.mf.active=false;
+  const bekleyen=adimDersleri(egStep().k);
+  if(bekleyen.length){ dersKarti(bekleyen[0],()=>egBasla()); return; }
+  applyingCfg=true; el.metOn.checked=false; applyCfg(egStep().cfg); applyingCfg=false;
+  save(); hideHome();
+  if(!canStart()){ stop(); return; }
+  start();
 }
 function gtrBolumler(){
   const b=[];
