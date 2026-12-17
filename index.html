@@ -5716,7 +5716,9 @@ function dersParcaYaz(){
   clearFx('show'); clearFx('wrong');
   if(p.sira){
     if(bir || dersSu.gosterildi) setFx(p.notes[dersSu.si],'show',true);
-    el.degree.textContent= bir? 'Yanan tuşa bas, sıradaki yanar' : 'Sırayla çal: '+(dersSu.si)+' / '+p.notes.length;
+    // Kendin calarken calinan sesler adiyla yazilir, kalanlar nokta: nerede oldugun gorunsun
+    el.degree.textContent= bir? 'Yanan tuşa bas, sıradaki yanar'
+      : p.notes.map((n,i)=> i<dersSu.si? dersNe(n) : '·').join('  ');
   }else{
     // kendin calarken de gecisin ILK akoru yanar: olculen sey baslangic degil gecis
     const yak= bir || dersSu.gosterildi || (it.gecis && dersSu.pi===0);
@@ -5811,10 +5813,25 @@ function dersDegerlendir(nn){
     },900);
   }
 }
+// Gorevi bastan al: ilk parcaya, ilk sese don. Gosterilen cevap gosterilmis kalir.
+function dersBastan(){
+  if(!dersSu || phase!=='asking') return;
+  clearTimeout(dersZam);
+  dersSu.pi=0; dersSu.si=0; dersSu.yanlis=0; dersSu.secim=[];
+  // Bastan = "bana bastan goster": tuslar sonuna kadar yol gosterir (bu soru sayilmaz)
+  dersSu.gosterildi=true;
+  cur.onceki=new Set(pressed());
+  el.fb.className='feedback'; el.fb.textContent='Baştan · yanan tuşu takip et';
+  dersParcaYaz();
+}
 function dersYanlis(){
   dersSu.yanlis++; cur.tries++;
-  if(dersSu.yanlis===1 && !dersSu.gosterildi) return;
+  if(dersSu.yanlis===1 && !dersSu.gosterildi){
+    el.fb.className='feedback'; el.fb.textContent='Bu değil, bir daha dene';
+    return;
+  }
   dersGoster(true);
+  el.fb.textContent= dersParca().sira? 'Sıradaki tuş yanıyor' : 'Doğru tuşlar yanıyor';
 }
 function dersGoster(yanlistan){
   if(!dersSu) return;
@@ -6650,6 +6667,7 @@ function renderActions(){
     const _bir=dersSu && dersSu.faz==='birlikte';
     if(phase==='asking' && outKind()!=='off') btn('Dinle','',()=>{ if(dersSu) dersCal(dersSu.it); });
     if(phase==='asking' && !_bir && dersSu && !dersSu.gosterildi) btn('Göster','',()=>dersGoster(false));
+    if(phase==='asking' && dersSu) btn('Baştan','',dersBastan);
     btn('Durdur','ghost',stop);
     const _sk=seansBlokAnahtari();
     if(_sk==='adim') btn('Adımı geç ›','ghost',seansAdimGec).disabled= store.mf.lvl>=MUFREDAT.length-1;
